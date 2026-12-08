@@ -1,16 +1,17 @@
 {
-  "name": "Santhi Clinic Staff",
-  "short_name": "Santhi Staff",
-  "description": "Clinic management workspace for Santhi Homeopathy Clinic staff.",
+  "name": "Santhi Homeopathy Clinic",
+  "short_name": "Santhi Homeopathy",
+  "description": "Book appointments, send enquiries and find Santhi Homeopathy Clinic, Paramathi. Staff can sign in to the clinic workspace.",
   "id": "./",
-  "start_url": "./?app=1",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "orientation": "any",
   "background_color": "#ffffff",
   "theme_color": "#1B2A6B",
   "icons": [
-    { "src": "staff-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "staff-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "staff-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }

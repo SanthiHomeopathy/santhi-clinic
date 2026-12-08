@@ -3,44 +3,46 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Santhi Clinic Staff</title>
-<meta name="robots" content="noindex, nofollow">
+<title>Santhi Homeopathy Clinic</title>
+<meta name="description" content="Book an appointment, send an enquiry or find Santhi Homeopathy Clinic, Paramathi.">
 <meta name="theme-color" content="#1B2A6B">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="staff-favicon.png">
-<link rel="apple-touch-icon" href="staff-apple.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Santhi Staff">
+<meta name="apple-mobile-web-app-title" content="Santhi Homeopathy">
 <style>
-  html, body { margin: 0; min-height: 100%; background: #F2F8EC; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #16213f; }
-  .wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box; }
-  .card { background: #fff; border: 1px solid #dfe7dc; border-top: 5px solid #2E8B2E; border-radius: 16px; padding: 28px 24px; max-width: 380px; width: 100%; text-align: center; }
-  .card img { width: 120px; height: 120px; border-radius: 50%; }
-  h1 { color: #1B2A6B; font-size: 20px; margin: 12px 0 4px; letter-spacing: .3px; }
-  .sub { color: #1f6e24; font-weight: 600; font-size: 13px; margin: 0 0 18px; }
-  .btn { display: block; background: #2E8B2E; color: #fff; text-decoration: none; font-weight: 700; padding: 14px; border-radius: 10px; font-size: 16px; border: 0; width: 100%; cursor: pointer; }
-  .btn.alt { background: #fff; color: #1B2A6B; border: 1px solid #c9d3ee; margin-top: 10px; font-size: 14px; }
-  .hint { color: #6b7590; font-size: 12.5px; margin-top: 16px; line-height: 1.5; }
-  #opening { display: none; color: #1B2A6B; font-weight: 600; margin-top: 14px; }
+  html, body { margin: 0; height: 100%; background: #F2F8EC; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  #app { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: #F2F8EC; }
+  #splash { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+            background: #fff; transition: opacity .35s ease; z-index: 2; }
+  #splash img { width: 132px; height: 132px; border-radius: 50%; }
+  #splash .name { color: #1B2A6B; font-weight: 800; letter-spacing: .4px; font-size: 18px; text-align: center; }
+  #splash .tag { color: #1f6e24; font-size: 13px; font-weight: 600; }
+  .dots { display: flex; gap: 6px; } .dots i { width: 8px; height: 8px; border-radius: 50%; background: #2E8B2E; animation: b 1s infinite ease-in-out; }
+  .dots i:nth-child(2) { animation-delay: .15s } .dots i:nth-child(3) { animation-delay: .3s }
+  @keyframes b { 0%, 80%, 100% { transform: scale(.5); opacity: .4 } 40% { transform: scale(1); opacity: 1 } }
+  #offline { display: none; color: #6b7590; font-size: 14px; text-align: center; max-width: 280px; }
+  #offline a { color: #1B2A6B; font-weight: 700; }
+  .hide { opacity: 0; pointer-events: none; }
 </style>
 </head>
 <body>
-<div class="wrap"><div class="card">
-  <img src="staff-logo.png" alt="Santhi Homeopathy Clinic staff">
-  <h1>Santhi Clinic Staff</h1>
-  <p class="sub">Clinic Management Workspace</p>
-  <a class="btn" id="open" href="https://script.google.com/macros/s/AKfycbxE9P-KW7o9t8h9JBXpzyWo2aP4JWuOWXCsWBbPSZ-uXjgLJbTH1DoiE-4AodiIAOrl/exec">Open clinic workspace</a>
-  <button class="btn alt" id="install" type="button" hidden>Install staff app</button>
-  <p id="opening">Opening the workspace…</p>
-  <p class="hint">For approved clinic staff only. Sign in with your Gmail and the code we e-mail you.<br>New staff: open the workspace and tap <b>Request access</b>.</p>
-</div></div>
+<div id="splash" role="status" aria-live="polite">
+  <img src="logo-256.png" alt="Santhi Homeopathy Clinic logo">
+  <div class="name">SANTHI HOMEOPATHY CLINIC</div>
+  <div class="tag">Holistic Wellness · Integrative Health</div>
+  <div class="dots" id="dots"><i></i><i></i><i></i></div>
+  <div id="offline">No internet connection. Connect and <a href="./">try again</a>, or call <a href="tel:+919514212336">95142 12336</a>.</div>
+</div>
+<iframe id="app" title="Santhi Homeopathy Clinic" allow="clipboard-write"
+  src="https://script.google.com/macros/s/AKfycbyPLfF2MPdJr9G9dSDy6Dnj4JiGyXcuTJuftzkrAwrHgGEtJXZ8xIRMoEZj7YeRnXebGQ/exec"></iframe>
 <script>
-  const ws = document.getElementById('open').href;
-  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone || new URLSearchParams(location.search).get('app') === '1';
-  if (standalone) { document.getElementById('opening').style.display = 'block'; setTimeout(() => location.replace(ws), 400); }
-  let promptEvt = null;
-  addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptEvt = e; document.getElementById('install').hidden = false; });
-  document.getElementById('install').onclick = async () => { if (!promptEvt) return; promptEvt.prompt(); await promptEvt.userChoice; promptEvt = null; document.getElementById('install').hidden = true; };
+  const splash = document.getElementById('splash');
+  const done = () => splash.classList.add('hide');
+  document.getElementById('app').addEventListener('load', () => setTimeout(done, 300));
+  setTimeout(done, 9000);
+  if (!navigator.onLine) { document.getElementById('dots').style.display = 'none'; document.getElementById('offline').style.display = 'block'; }
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
