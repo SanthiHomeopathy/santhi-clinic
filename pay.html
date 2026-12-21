@@ -94,7 +94,7 @@ h2{font-size:1rem;color:var(--brand);margin:22px 0 4px;text-align:left}
   if (kit) document.getElementById('kitLine').textContent = kit;
   if (order) document.getElementById('orderLine').innerHTML = 'Order ID: <b>' + order + '</b>';
 
-  var upi = 'upi://pay?pa=' + encodeURIComponent(UPI_ID) + '&pn=' + encodeURIComponent(PAYEE) +
+  var upi = 'upi://pay?pa=' + UPI_ID + '&pn=' + encodeURIComponent(PAYEE) +
     (amt ? '&am=' + amt.toFixed(2) : '') + '&cu=INR' + (order ? '&tn=' + encodeURIComponent(order) : '');
   document.getElementById('payApp').href = upi;
 
