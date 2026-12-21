@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pay by UPI – Santhi Homeopathy Clinic</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0e4a30">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#0e4a30;--brand-2:#166b45;--soft:#e8f2ec;--bg:#f4f8f5;--line:#e3ebe5;--text:#1d2a23;--muted:#5d6b63;--gold:#f4b400}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans','Noto Sans Tamil',system-ui,sans-serif;line-height:1.5}
+header{background:var(--brand);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:10px}
+header img{width:38px;height:38px;border-radius:50%;background:#fff}
+header b{display:block;font-size:.92rem;letter-spacing:.02em}
+header span{font-size:.74rem;opacity:.85}
+main{max-width:440px;margin:0 auto;padding:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 8px 22px rgba(14,74,48,.07);text-align:center}
+.amt{font-size:2.2rem;font-weight:800;color:var(--brand);line-height:1.1;margin:4px 0}
+.meta{color:var(--muted);font-size:.9rem}
+.meta b{color:var(--text)}
+.wait{background:#fff7e0;border:1px solid #f3dfa0;color:#6b5000;border-radius:12px;padding:10px 12px;font-size:.86rem;margin:14px 0;text-align:left}
+#qr{display:block;margin:10px auto 4px;width:240px;height:240px;image-rendering:pixelated}
+.scan{font-size:.85rem;color:var(--muted);margin:0 0 14px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px;border-radius:14px;font-weight:800;font-size:1rem;text-decoration:none;border:0;cursor:pointer;font-family:inherit;margin-top:10px}
+.b-pay{background:var(--gold);color:#1b1b1b}
+.b-light{background:var(--soft);color:var(--brand)}
+.b-wa{background:#fff;color:#128c4a;border:1.5px solid #bfe5cd}
+.wa-ic{width:22px;height:22px}
+.upi{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px dashed #b9d3c2;border-radius:12px;padding:10px 12px;margin-top:12px;text-align:left}
+.upi small{display:block;color:var(--muted);font-size:.74rem}
+.upi b{font-size:.98rem;word-break:break-all}
+.upi button{flex:none;background:var(--brand);color:#fff;border:0;border-radius:10px;padding:8px 12px;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer}
+.tip{font-size:.8rem;color:var(--muted);margin:6px 0 0}
+h2{font-size:1rem;color:var(--brand);margin:22px 0 4px;text-align:left}
+.steps{text-align:left;font-size:.88rem;margin:0;padding-left:18px}
+.safe{font-size:.8rem;color:var(--muted);text-align:center;margin:18px 0 6px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1d2a23;color:#fff;padding:9px 16px;border-radius:999px;font-size:.85rem;display:none}
+</style>
+</head>
+<body>
+<header>
+  <img src="logo-256.png" alt="Santhi Homeopathy Clinic logo">
+  <div><b>SANTHI HOMEOPATHY CLINIC</b><span>Paramathi, Namakkal Dt.</span></div>
+</header>
+<main>
+  <div class="card">
+    <div class="meta" id="kitLine">UPI payment</div>
+    <div class="amt" id="amt">UPI</div>
+    <div class="meta" id="orderLine"></div>
+
+    <div class="wait">🩺 <b>டாக்டர் அழைப்புக்குப் பின் மட்டும் பணம் செலுத்துங்கள்.</b> Please pay only after the doctor's call confirms the kit suits you.</div>
+
+    <canvas id="qr" width="240" height="240" aria-label="UPI QR code"></canvas>
+    <p class="scan">Scan with GPay, PhonePe, Paytm or any UPI app</p>
+
+    <a class="btn b-pay" id="payApp" href="#">💳 Pay with UPI app</a>
+    <button class="btn b-light" id="saveQr" type="button">⬇️ Save QR image</button>
+    <p class="tip">Paying on this same phone? Save the QR, then in your UPI app choose <b>Scan QR → upload from gallery</b>.</p>
+
+    <div class="upi">
+      <div><small>UPI ID (Santhi Homeopathy)</small><b id="upiId"></b></div>
+      <button type="button" id="copyUpi">Copy</button>
+    </div>
+
+    <h2>பணம் செலுத்திய பின்</h2>
+    <ol class="steps">
+      <li>Take a screenshot of the payment.</li>
+      <li>Send it on WhatsApp with your Order ID.</li>
+      <li>Your kit is dispatched in 1–2 days and we send you the courier tracking.</li>
+    </ol>
+    <a class="btn b-wa" id="sendShot" href="#" target="_blank" rel="noopener"><svg class="wa-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="#25D366" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.28-.2-.57-.35M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88a9.88 9.88 0 0 1 9.88 9.89c0 5.45-4.44 9.88-9.88 9.88M20.46 3.49A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.42"/></svg> Send payment screenshot</a>
+  </div>
+  <p class="safe">🔒 பணம் பெற PIN தேவையில்லை. We never ask for your UPI PIN or OTP.<br>Questions? Call <a href="tel:+919514212336">95142 12336</a></p>
+</main>
+<div class="toast" id="toast"></div>
+
+<script src="js/qrcode.min.js"></script>
+<script>
+(function () {
+  var UPI_ID = '9514212336-1@okbizaxis', PAYEE = 'Santhi Homeopathy', WHATSAPP = '919514212336';
+  var p = new URLSearchParams(location.search);
+  var order = /^SHC-[A-Z0-9]{1,6}-\d{1,6}$/.test(p.get('o') || '') ? p.get('o') : '';
+  var amt = Number(p.get('a'));
+  if (!(amt > 0 && amt <= 50000)) amt = 0;
+  var kit = String(p.get('k') || '').replace(/[^\w\s\-\u0B80-\u0BFF]/g, '').slice(0, 40);
+
+  document.getElementById('upiId').textContent = UPI_ID;
+  if (amt) document.getElementById('amt').textContent = '₹' + amt.toLocaleString('en-IN');
+  if (kit) document.getElementById('kitLine').textContent = kit;
+  if (order) document.getElementById('orderLine').innerHTML = 'Order ID: <b>' + order + '</b>';
+
+  var upi = 'upi://pay?pa=' + encodeURIComponent(UPI_ID) + '&pn=' + encodeURIComponent(PAYEE) +
+    (amt ? '&am=' + amt.toFixed(2) : '') + '&cu=INR' + (order ? '&tn=' + encodeURIComponent(order) : '');
+  document.getElementById('payApp').href = upi;
+
+  var qr = qrcode(0, 'M'); qr.addData(upi); qr.make();
+  function draw(canvas, size, label) {
+    var n = qr.getModuleCount(), quiet = 4, cell = Math.floor(size / (n + quiet * 2)), off = Math.floor((size - cell * n) / 2);
+    var extra = label ? 64 : 0;
+    canvas.width = size; canvas.height = size + extra;
+    var g = canvas.getContext('2d');
+    g.fillStyle = '#fff'; g.fillRect(0, 0, canvas.width, canvas.height);
+    g.fillStyle = '#000';
+    for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (qr.isDark(r, c)) g.fillRect(off + c * cell, off + r * cell, cell, cell);
+    if (label) {
+      g.fillStyle = '#0e4a30'; g.font = 'bold 22px sans-serif'; g.textAlign = 'center';
+      g.fillText(label[0], size / 2, size + 22); g.font = '18px sans-serif'; g.fillStyle = '#333'; g.fillText(label[1], size / 2, size + 50);
+    }
+  }
+  draw(document.getElementById('qr'), 240);
+
+  document.getElementById('saveQr').onclick = function () {
+    var c = document.createElement('canvas');
+    draw(c, 720, ['Santhi Homeopathy – ' + UPI_ID, (amt ? '₹' + amt + ' · ' : '') + (order || 'UPI payment')]);
+    var a = document.createElement('a');
+    a.href = c.toDataURL('image/png'); a.download = 'Santhi-UPI-QR' + (order ? '-' + order : '') + '.png';
+    document.body.appendChild(a); a.click(); a.remove();
+    toast('QR saved to your phone');
+  };
+  document.getElementById('copyUpi').onclick = function () {
+    (navigator.clipboard ? navigator.clipboard.writeText(UPI_ID) : Promise.reject()).then(function () { toast('UPI ID copied'); }, function () { toast(UPI_ID); });
+  };
+  var msg = 'வணக்கம் டாக்டர், ' + (order ? 'Order ' + order + ' – ' : '') + (amt ? '₹' + amt + ' ' : '') + 'UPI மூலம் பணம் செலுத்தியுள்ளேன். Screenshot இணைத்துள்ளேன்.';
+  document.getElementById('sendShot').href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg);
+
+  function toast(t) { var e = document.getElementById('toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(e._t); e._t = setTimeout(function () { e.style.display = 'none'; }, 2000); }
+})();
+</script>
+</body>
+</html>
