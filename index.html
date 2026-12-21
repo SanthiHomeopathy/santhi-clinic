@@ -43,6 +43,8 @@
 <iframe id="app" title="Santhi Homeopathy Clinic" allow="clipboard-write"
   src="https://script.google.com/macros/s/AKfycbyPLfF2MPdJr9G9dSDy6Dnj4JiGyXcuTJuftzkrAwrHgGEtJXZ8xIRMoEZj7YeRnXebGQ/exec"></iframe>
 <script>
+  // Keep the address inside the booking app's scope (index.html) so it stays installable
+  if (/\/santhi-clinic\/$/.test(location.pathname)) history.replaceState(null, '', 'index.html' + location.search + location.hash);
   const splash = document.getElementById('splash');
   const done = () => splash.classList.add('hide');
   document.getElementById('app').addEventListener('load', () => setTimeout(done, 300));
