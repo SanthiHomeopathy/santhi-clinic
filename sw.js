@@ -1,5 +1,5 @@
 // Santhi Clinic app – keeps the app frame available; all clinic pages load live from Google.
-const CACHE = 'santhi-shell-v1';
+const CACHE = 'santhi-shell-v2';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'logo-256.png', 'icon-192.png', 'favicon.png'];
 
 self.addEventListener('install', e => {
