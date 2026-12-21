@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://santhihomeopathy.github.io/santhi-clinic/images/liv-detox-kit.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <script>
 /* ============ SETTINGS – edit these two lines ============ */
@@ -38,132 +38,149 @@ function shcTrack(name, data, opts) { try { if (window.fbq && window.SHC.PIXEL_I
 
 <style>
 :root{
-  --navy:#011862; --green:#2e7d32; --leaf:#4caf50; --mint:#f3faf1; --ink:#1d2433; --muted:#5b6475;
-  --red:#d32f2f; --gold:#f9a825; --line:#dfe7dc; --radius:16px;
+  --brand:#0e4a30; --brand-2:#166b45; --brand-soft:#e8f2ec; --bg:#fbfcfa; --soft:#f3f7f4;
+  --accent:#f4b400; --accent-ink:#221a00; --ink:#14231b; --muted:#5a6a62; --line:#e2eae5;
+  --danger:#c62828; --radius:18px; --shadow:0 1px 2px rgba(14,74,48,.06),0 8px 28px rgba(14,74,48,.08);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:'Noto Sans Tamil','Inter',system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.6;font-size:16px;padding-bottom:76px}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:'Plus Jakarta Sans','Noto Sans Tamil',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:16px;padding-bottom:78px;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
-a{color:var(--navy)}
-.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
-.en{font-family:'Inter',system-ui,sans-serif;color:var(--muted);font-size:.95em}
-h1,h2,h3{line-height:1.3;margin:0 0 .4em;color:var(--navy)}
-h1{font-size:clamp(1.55rem,4.6vw,2.5rem);font-weight:800}
-h2{font-size:clamp(1.3rem,3.6vw,1.9rem);font-weight:800}
-h3{font-size:1.08rem}
-section{padding:44px 0}
-.eyebrow{font-family:Inter;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.78rem;color:var(--green)}
+a{color:var(--brand-2)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.en{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--muted);font-size:.94em;font-weight:400}
+h1,h2,h3{font-family:'Noto Sans Tamil','Plus Jakarta Sans',sans-serif;line-height:1.3;margin:0 0 .45em;color:var(--brand);letter-spacing:-.005em}
+h1{font-size:clamp(1.6rem,4.4vw,2.55rem);font-weight:800}
+h2{font-size:clamp(1.3rem,3.3vw,1.85rem);font-weight:800}
+h3{font-size:1.06rem;font-weight:700}
+section{padding:56px 0}
+.eyebrow{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.74rem;color:var(--brand-2);margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.eyebrow:before{content:"";width:22px;height:2px;background:var(--accent);border-radius:2px}
+.ic{width:44px;height:44px;padding:10px;border-radius:12px;background:var(--brand-soft);color:var(--brand-2);margin-bottom:12px}
+.ic-inline{width:22px;height:22px;vertical-align:-4px;margin-right:4px}
 
 /* top bar */
-.top{background:var(--navy);color:#fff;font-size:.9rem}
-.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
-.top a{color:#fff;text-decoration:none;font-weight:600}
-.brand{font-family:Inter;font-weight:800;letter-spacing:.02em}
+.top{background:#fff;border-bottom:1px solid var(--line);font-size:.9rem;position:sticky;top:0;z-index:40}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.top a{color:var(--brand);text-decoration:none;font-weight:700;border:1.5px solid var(--line);padding:6px 14px;border-radius:999px}
+.brand{font-weight:800;letter-spacing:.06em;color:var(--brand);font-size:.88rem}
 
 /* hero */
-.hero{background:linear-gradient(180deg,var(--mint),#fff);padding:30px 0 40px}
-.hero .grid{display:grid;grid-template-columns:1.05fr 1fr;gap:34px;align-items:center}
-.badge{display:inline-block;background:var(--red);color:#fff;font-family:Inter;font-weight:800;font-size:.8rem;padding:5px 12px;border-radius:999px;letter-spacing:.04em}
-.price{display:flex;align-items:baseline;gap:14px;margin:14px 0 4px;font-family:Inter}
-.price s{color:var(--muted);font-size:1.3rem}
-.price b{color:var(--red);font-size:2.6rem;font-weight:800;line-height:1}
-.price small{color:var(--muted)}
-.deadline{font-size:.92rem;color:var(--ink);background:#fff8e1;border:1px solid #ffe08a;border-radius:10px;padding:6px 12px;display:inline-block;margin:6px 0 14px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
-.chips li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.86rem;font-weight:600}
-.hero-img{width:100%;height:auto;border-radius:var(--radius);box-shadow:0 18px 40px rgba(1,24,98,.14)}
+.hero{background:radial-gradient(1200px 400px at 85% 0%,#e3f1e8 0%,transparent 60%),linear-gradient(180deg,#f4f9f5,var(--bg));padding:44px 0 56px}
+.hero .grid{display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:6px;background:var(--brand);color:#fff;font-weight:700;font-size:.74rem;padding:6px 12px;border-radius:999px;letter-spacing:.1em}
+.badge:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.price{display:flex;align-items:baseline;gap:14px;margin:18px 0 6px}
+.price s{color:var(--muted);font-size:1.25rem}
+.price b{color:var(--brand);font-size:2.9rem;font-weight:800;line-height:1;letter-spacing:-.02em}
+.price small{color:var(--muted);font-weight:600}
+.deadline{font-size:.88rem;color:#5c4400;background:#fff7dc;border:1px solid #f6df8f;border-radius:999px;padding:5px 14px;display:inline-block;margin:6px 0 18px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0;list-style:none}
+.chips li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:.84rem;font-weight:600;color:var(--brand);display:flex;align-items:center;gap:6px}
+.chips li:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--brand-2)}
+.hero-img{width:100%;height:auto;border-radius:24px;box-shadow:0 24px 60px rgba(14,74,48,.18);border:6px solid #fff}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border-radius:999px;font-weight:800;text-decoration:none;font-size:1.02rem;border:0;cursor:pointer;font-family:inherit;line-height:1.25;text-align:center}
-.btn-order{background:var(--gold);color:#1a1300;box-shadow:0 6px 16px rgba(249,168,37,.35)}
-.btn-order:hover{filter:brightness(1.05)}
-.btn-wa{background:#25d366;color:#fff}
-.btn-out{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 26px;border-radius:14px;font-weight:800;text-decoration:none;font-size:1.02rem;border:0;cursor:pointer;font-family:inherit;line-height:1.25;text-align:center;transition:transform .15s ease,box-shadow .15s ease,filter .15s ease}
+.btn:active{transform:translateY(1px)}
+.btn-order{background:var(--accent);color:var(--accent-ink);box-shadow:0 8px 22px rgba(244,180,0,.35)}
+.btn-order:hover{filter:brightness(1.04);box-shadow:0 10px 26px rgba(244,180,0,.45)}
+.btn-wa{background:#fff;color:#128c4a;border:1.5px solid #bfe5cd}
+.btn-out{background:#fff;color:var(--brand);border:1.5px solid var(--line)}
+.btn-out:hover{border-color:var(--brand-2)}
 
 /* cards */
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
-.card{background:var(--mint);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
-.card .ic{font-size:1.6rem}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
 .card p{margin:.3em 0 0}
-.free{color:var(--green);font-weight:800;font-family:Inter}
+.free{color:#fff;background:var(--brand-2);font-weight:700;font-size:.66rem;letter-spacing:.08em;padding:3px 8px;border-radius:999px;vertical-align:3px;margin-left:4px}
 
 /* steps */
-.steps{counter-reset:s;display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:20px}
-.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px 14px;position:relative}
-.step:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;font-family:Inter;margin-bottom:8px}
-.step b{display:block;color:var(--navy)}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:24px}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px 16px;position:relative}
+.step:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:var(--brand);color:#fff;font-weight:800;margin-bottom:12px}
+.step b{display:block;color:var(--brand);margin-bottom:4px}
 .step span{font-size:.9rem;color:var(--muted)}
 
 /* promise */
-.promise{background:var(--navy);color:#fff;border-radius:var(--radius);padding:26px;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
+.promise{background:linear-gradient(135deg,var(--brand),#0b3a26);color:#fff;border-radius:24px;padding:32px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;box-shadow:0 20px 50px rgba(14,74,48,.25)}
 .promise h2{color:#fff;margin:0}
-.promise p{margin:.3em 0 0;color:#dfe6ff}
-.promise .shield{font-size:2.6rem}
+.promise p{margin:.4em 0 0;color:#cfe6d9}
+.promise .big{width:64px;height:64px;color:var(--accent)}
 
 /* doctor */
-.doc{display:grid;grid-template-columns:320px 1fr;gap:28px;align-items:center}
-.doc img{border-radius:var(--radius);aspect-ratio:4/5;object-fit:cover;width:100%;background:var(--mint)}
-.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
-.fact{background:var(--mint);border-radius:12px;padding:12px;text-align:center}
-.fact b{display:block;font-family:Inter;font-size:1.25rem;color:var(--navy)}
-.fact span{font-size:.82rem;color:var(--muted)}
+.doc{display:grid;grid-template-columns:330px 1fr;gap:36px;align-items:center}
+.doc img{border-radius:24px;aspect-ratio:4/5;object-fit:cover;width:100%;background:var(--soft);box-shadow:var(--shadow)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.fact{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.fact b{display:block;font-size:1.3rem;color:var(--brand);font-weight:800}
+.fact span{font-size:.8rem;color:var(--muted)}
 
 /* tips */
-.tips{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.tips{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
 
 /* safety */
-.safety{border:2px solid var(--red);background:#fff5f5;border-radius:var(--radius);padding:18px 20px}
-.safety h3{color:var(--red)}
+.safety{border:1px solid #f3c4c4;border-left:5px solid var(--danger);background:#fff8f8;border-radius:14px;padding:18px 22px}
+.safety h3{color:var(--danger)}
 
 /* faq */
-details{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px;background:#fff}
-summary{cursor:pointer;font-weight:700;color:var(--navy)}
-details p{margin:.6em 0 0}
+details{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px;background:#fff}
+details[open]{box-shadow:var(--shadow)}
+summary{cursor:pointer;font-weight:700;color:var(--brand);list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:1.3rem;line-height:1;color:var(--brand-2)}
+details[open] summary:after{content:"–"}
+details p{margin:.7em 0 0}
 
 /* order form */
-.order{background:linear-gradient(180deg,#fff,var(--mint))}
-.order-box{display:grid;grid-template-columns:1fr 1.25fr;gap:28px;align-items:start}
-.summary{background:var(--navy);color:#fff;border-radius:var(--radius);padding:24px;position:sticky;top:16px}
-.summary h3{color:#fff;font-size:1.25rem}
-.summary ul{padding-left:1.1em;margin:.6em 0}
-.summary .total{display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,.25);padding-top:12px;margin-top:12px;font-family:Inter;font-weight:800;font-size:1.3rem}
-.summary .total s{opacity:.6;font-weight:600;font-size:1rem;margin-right:8px}
-.summary small{color:#c9d3ff;display:block;margin-top:10px}
-form{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 10px 30px rgba(1,24,98,.06)}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-label{display:block;font-weight:700;font-size:.93rem;margin:12px 0 4px}
+.order{background:linear-gradient(180deg,var(--bg),#eef5f0)}
+.order-box{display:grid;grid-template-columns:1fr 1.3fr;gap:30px;align-items:start}
+.summary{background:linear-gradient(160deg,var(--brand),#0b3a26);color:#fff;border-radius:24px;padding:28px;position:sticky;top:76px;box-shadow:0 20px 50px rgba(14,74,48,.22)}
+.summary h3{color:#fff;font-size:1.2rem}
+.summary ul{padding:0;margin:.8em 0;list-style:none}
+.summary li{padding:7px 0 7px 26px;position:relative;border-bottom:1px solid rgba(255,255,255,.1)}
+.summary li:before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:800}
+.summary .total{display:flex;justify-content:space-between;align-items:baseline;padding-top:14px;margin-top:6px;font-weight:800;font-size:1.5rem}
+.summary .total s{opacity:.55;font-weight:600;font-size:1rem;margin-right:8px}
+.summary small{color:#cfe6d9;display:block;margin-top:12px;line-height:1.8}
+form{background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:var(--shadow)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font-weight:700;font-size:.92rem;margin:14px 0 6px;color:var(--ink)}
 label .en{font-weight:400}
-input,select,textarea{width:100%;padding:12px 13px;border:1.5px solid #cfd8cc;border-radius:10px;font:inherit;font-size:16px;background:#fff}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(1,24,98,.12)}
-textarea{min-height:74px;resize:vertical}
-.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin-top:14px;font-size:.92rem}
-.check input{width:20px;height:20px;margin-top:3px;flex:0 0 auto}
-.redflag-box{display:none;background:#fff5f5;border:2px solid var(--red);color:#7a1010;border-radius:10px;padding:12px 14px;margin-top:10px;font-weight:600}
-.err{color:var(--red);font-size:.86rem;min-height:1em}
+input,select,textarea{width:100%;padding:13px 14px;border:1.5px solid #d6e1da;border-radius:12px;font:inherit;font-size:16px;background:#fbfdfc;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand-2);background:#fff;box-shadow:0 0 0 4px rgba(22,107,69,.12)}
+textarea{min-height:80px;resize:vertical}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin-top:16px;font-size:.92rem}
+.check input{width:20px;height:20px;margin-top:3px;flex:0 0 auto;accent-color:var(--brand-2)}
+.redflag-box{display:none;background:#fff8f8;border:1px solid #f3c4c4;border-left:5px solid var(--danger);color:#7a1010;border-radius:12px;padding:12px 14px;margin-top:10px;font-weight:600}
+.err{color:var(--danger);font-size:.85rem;min-height:1em}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.submit{width:100%;margin-top:18px;font-size:1.1rem;padding:16px}
+.submit{width:100%;margin-top:20px;font-size:1.08rem;padding:17px}
 .submit[disabled]{opacity:.55;cursor:not-allowed}
-.fine{font-size:.82rem;color:var(--muted);margin-top:10px}
-.thanks{display:none;background:#fff;border:2px solid var(--green);border-radius:var(--radius);padding:24px}
-.thanks h2{color:var(--green)}
-.oid{font-family:Inter;font-weight:800;font-size:1.3rem;background:var(--mint);padding:4px 12px;border-radius:8px;display:inline-block}
-.upi{background:#fff8e1;border:1px dashed #e0a800;border-radius:10px;padding:10px 12px;margin:12px 0;font-size:.93rem}
+.fine{font-size:.82rem;color:var(--muted);margin-top:10px;text-align:center}
+.thanks{display:none;background:#fff;border:1px solid var(--line);border-top:5px solid var(--brand-2);border-radius:24px;padding:28px;box-shadow:var(--shadow)}
+.thanks h2{color:var(--brand-2)}
+.oid{font-weight:800;font-size:1.25rem;background:var(--brand-soft);color:var(--brand);padding:4px 12px;border-radius:8px;display:inline-block}
+.upi{background:#fff7dc;border:1px dashed #e2bd45;border-radius:12px;padding:12px 14px;margin:14px 0;font-size:.93rem}
 
 /* footer */
-footer{background:var(--navy);color:#dfe6ff;padding:34px 0 20px;font-size:.92rem}
-footer a{color:#fff}
-footer .cols{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:24px}
-footer h3{color:#fff}
-.disclaimer{border-top:1px solid rgba(255,255,255,.2);margin-top:22px;padding-top:14px;font-size:.82rem;color:#b9c4f0}
+footer{background:#0b2a1d;color:#c4d8cc;padding:44px 0 24px;font-size:.92rem}
+footer a{color:#fff;text-decoration:none}
+footer a:hover{text-decoration:underline}
+footer .cols{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px}
+footer h3{color:#fff;font-size:1rem;letter-spacing:.02em}
+.disclaimer{border-top:1px solid rgba(255,255,255,.12);margin-top:26px;padding-top:16px;font-size:.8rem;color:#93ad9f}
 
 /* sticky mobile bar */
-.sticky{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.08);display:flex;gap:8px;padding:10px 12px;z-index:50}
-.sticky .btn{flex:1;padding:12px 10px;font-size:.95rem}
-.sticky .btn-wa{flex:0 0 auto;padding:12px 16px}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(14,74,48,.08);display:flex;gap:8px;padding:10px 12px;z-index:50}
+.sticky .btn{flex:1;padding:13px 10px;font-size:.98rem}
+.sticky .btn-wa{flex:0 0 auto;padding:13px 16px}
 @media(min-width:900px){.sticky{display:none}body{padding-bottom:0}}
 
 @media(max-width:900px){
+  section{padding:44px 0}
+  .hero{padding:28px 0 44px}
   .hero .grid,.doc,.order-box{grid-template-columns:1fr}
+  .hero .grid{gap:28px}
   .cards{grid-template-columns:1fr 1fr}
   .steps{grid-template-columns:1fr}
   .tips{grid-template-columns:1fr}
@@ -174,8 +191,9 @@ footer h3{color:#fff}
 @media(max-width:480px){
   .cards{grid-template-columns:1fr}
   .row{grid-template-columns:1fr}
-  .promise{grid-template-columns:1fr}
-  .facts{grid-template-columns:repeat(3,1fr)}
+  .promise{grid-template-columns:1fr;padding:24px}
+  form{padding:20px}
+  .top .brand{font-size:.78rem}
 }
 </style>
 </head>
@@ -184,7 +202,7 @@ footer h3{color:#fff}
 <div class="top">
   <div class="wrap">
     <span class="brand" style="display:flex;align-items:center;gap:8px"><img src="logo-256.png" alt="" width="28" height="28" style="border-radius:50%;background:#fff">SANTHI HOMEOPATHY CLINIC</span>
-    <a href="tel:+919514212336">📞 95142 12336</a>
+    <a href="tel:+919514212336">Call 95142 12336</a>
   </div>
 </div>
 
@@ -196,17 +214,17 @@ footer h3{color:#fff}
       <h1 style="margin-top:12px">டாக்டர் வழிகாட்டலுடன் கல்லீரல் கேர் – வீட்டுக்கே டெலிவரி</h1>
       <p class="en">Doctor-guided liver &amp; digestive wellness care, with free home delivery across Tamil Nadu.</p>
       <div class="price"><s>₹1,000</s><b>₹899</b><small>1 மாத மருந்து</small></div>
-      <div class="deadline">⏳ Offer valid till <b>31 January 2027</b></div>
+      <div class="deadline">Offer valid till <b>31 January 2027</b></div>
       <div class="btns">
-        <a class="btn btn-order" href="#order" data-cta="hero" style="flex-direction:column;gap:2px">🛒 Order Kit ₹899<small style="font-weight:600">இலவச டாக்டர் ஆலோசனையுடன்</small></a>
+        <a class="btn btn-order" href="#order" data-cta="hero" style="flex-direction:column;gap:2px">Order Kit ₹899 →<small style="font-weight:600">இலவச டாக்டர் ஆலோசனையுடன்</small></a>
         <a class="btn btn-wa" data-wa href="#">💬 WhatsApp</a>
       </div>
       <ul class="chips">
-        <li>👨‍⚕️ Dr. M. Ranjith, BHMS</li>
-        <li>🪪 Reg. No. 7908</li>
-        <li>⭐ 5+ years of practice</li>
-        <li>🚚 Free delivery in Tamil Nadu</li>
-        <li>💳 Pay only after doctor's call</li>
+        <li>Dr. M. Ranjith, BHMS</li>
+        <li>Reg. No. 7908</li>
+        <li>5+ years of practice</li>
+        <li>Free delivery in Tamil Nadu</li>
+        <li>Pay only after doctor's call</li>
       </ul>
     </div>
     <img class="hero-img" src="images/liv-detox-kit.jpg" width="1200" height="800" alt="Liv-Detox Tablet (30 g) and Liv-Detox Drops (30 ml) – Santhi Homeopathy">
@@ -219,14 +237,14 @@ footer h3{color:#fff}
     <div class="eyebrow">What you get for ₹899</div>
     <h2>கிட்டில் என்ன இருக்கிறது?</h2>
     <div class="cards">
-      <div class="card"><div class="ic">💊</div><h3>Liv-Detox Tablets + Drops</h3><p>1 மாதத்திற்கான மருந்து</p><p class="en">Tablets 30 g + Drops 30 ml – one month's medicine.</p></div>
-      <div class="card"><div class="ic">👨‍⚕️</div><h3>டாக்டர் ஆலோசனை <span class="free">FREE</span></h3><p class="en">Phone consultation with Dr. M. Ranjith before your kit is sent.</p></div>
-      <div class="card"><div class="ic">🥗</div><h3>உணவு அட்டவணை <span class="free">FREE</span></h3><p class="en">A diet chart made for your routine and food habits.</p></div>
-      <div class="card"><div class="ic">📅</div><h3>2 மாத Follow-up <span class="free">FREE</span></h3><p class="en">Free follow-up consultations for 2 months. Refill medicine is charged separately.</p></div>
+      <div class="card"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 20.5 3.5 13.5a5 5 0 0 1 7-7l7 7a5 5 0 0 1-7 7Z"/><path d="m8.5 8.5 7 7"/></svg><h3>Liv-Detox Tablets + Drops</h3><p>1 மாதத்திற்கான மருந்து</p><p class="en">Tablets 30 g + Drops 30 ml – one month's medicine.</p></div>
+      <div class="card"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v5a4 4 0 0 0 8 0V3"/><path d="M10 12v3a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="11" r="2"/></svg><h3>டாக்டர் ஆலோசனை <span class="free">FREE</span></h3><p class="en">Phone consultation with Dr. M. Ranjith before your kit is sent.</p></div>
+      <div class="card"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 4 13c0-5 4-9 16-10-1 12-5 16-9 17Z"/><path d="M4 21c3-6 7-9 12-11"/></svg><h3>உணவு அட்டவணை <span class="free">FREE</span></h3><p class="en">A diet chart made for your routine and food habits.</p></div>
+      <div class="card"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="m9 15 2 2 4-4"/></svg><h3>2 மாத Follow-up <span class="free">FREE</span></h3><p class="en">Free follow-up consultations for 2 months. Refill medicine is charged separately.</p></div>
     </div>
 
     <div class="card" style="margin-top:16px;background:#fff;border:2px solid var(--green)">
-      <h3 style="margin-bottom:4px">👥 யார் இந்த Kit-ஐ பயன்படுத்தலாம்?</h3>
+      <h3 style="margin-bottom:4px"><svg class="ic-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg> யார் இந்த Kit-ஐ பயன்படுத்தலாம்?</h3>
       <p style="margin:0"><b>அதிக Cholesterol மற்றும் Fatty Liver (Grade 1 &amp; 2) உள்ளவர்கள்.</b><br>மருத்துவர் ஆலோசனைக்கு பிறகே பரிந்துரைக்கப்படும்.</p>
       <p class="en" style="margin:.3em 0 0">For adults with high cholesterol or fatty liver (Grade 1 &amp; 2). Recommended only after a consultation with the doctor.</p>
     </div>
@@ -245,7 +263,7 @@ footer h3{color:#fff}
       <div class="step"><b>Dispatch 1–2 நாட்களில்</b><span>Free home delivery across Tamil Nadu, usually in 3–5 days.</span></div>
       <div class="step"><b>Follow-up</b><span>Diet chart + free follow-up consultations for 2 months.</span></div>
     </div>
-    <div class="btns" style="margin-top:22px"><a class="btn btn-order" href="#order" data-cta="steps">🛒 Order Kit ₹899</a></div>
+    <div class="btns" style="margin-top:22px"><a class="btn btn-order" href="#order" data-cta="steps">Order Kit ₹899 →</a></div>
   </div>
 </section>
 
@@ -253,7 +271,7 @@ footer h3{color:#fff}
 <section>
   <div class="wrap">
     <div class="promise">
-      <div class="shield">🛡️</div>
+      <div class="shield"><svg class="big" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></div>
       <div>
         <h2>டாக்டர் பொருத்தமில்லை என்றால் – நீங்கள் எதுவும் செலுத்த வேண்டாம்.</h2>
         <p>If the doctor finds the kit is not suitable for you, you pay nothing. Payment is taken only after the consultation.</p>
@@ -276,8 +294,8 @@ footer h3{color:#fff}
         <div class="fact"><b>5+</b><span>Years of practice</span></div>
       </div>
       <div class="btns">
-        <a class="btn btn-out" href="https://youtube.com/@healthdecodedbydrranjith" target="_blank" rel="noopener">▶ Watch Dr. Ranjith on YouTube</a>
-        <a class="btn btn-out" href="https://maps.google.com/?q=Santhi+Homeopathy+Clinic+Paramathi+Namakkal" target="_blank" rel="noopener">📍 Clinic location</a>
+        <a class="btn btn-out" href="https://youtube.com/@healthdecodedbydrranjith" target="_blank" rel="noopener">Watch Dr. Ranjith on YouTube</a>
+        <a class="btn btn-out" href="https://maps.google.com/?q=Santhi+Homeopathy+Clinic+Paramathi+Namakkal" target="_blank" rel="noopener">Clinic location</a>
       </div>
     </div>
   </div>
@@ -289,9 +307,9 @@ footer h3{color:#fff}
     <h2>கல்லீரல் நலனுக்கு தினசரி பழக்கங்கள்</h2>
     <p class="en">Simple everyday habits that support liver and digestive wellness.</p>
     <div class="tips">
-      <div class="card" style="background:#fff"><div class="ic">🥗</div><h3>உணவு</h3><p class="en">Regular, balanced meals; less fried and very sugary food.</p></div>
-      <div class="card" style="background:#fff"><div class="ic">🌙</div><h3>தூக்கம் &amp; மனஅழுத்தம்</h3><p class="en">Good sleep and stress management are part of a healthy routine.</p></div>
-      <div class="card" style="background:#fff"><div class="ic">🚫</div><h3>மது</h3><p class="en">Alcohol puts extra strain on the liver. Ask your doctor for personal advice.</p></div>
+      <div class="card" style="background:#fff"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 4 13c0-5 4-9 16-10-1 12-5 16-9 17Z"/><path d="M4 21c3-6 7-9 12-11"/></svg><h3>உணவு</h3><p class="en">Regular, balanced meals; less fried and very sugary food.</p></div>
+      <div class="card" style="background:#fff"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg><h3>தூக்கம் &amp; மனஅழுத்தம்</h3><p class="en">Good sleep and stress management are part of a healthy routine.</p></div>
+      <div class="card" style="background:#fff"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg><h3>மது</h3><p class="en">Alcohol puts extra strain on the liver. Ask your doctor for personal advice.</p></div>
     </div>
   </div>
 </section>
@@ -300,7 +318,7 @@ footer h3{color:#fff}
 <section style="padding-bottom:10px">
   <div class="wrap">
     <div class="safety">
-      <h3>⚠️ உடனடியாக மருத்துவமனைக்கு செல்லுங்கள் / See a doctor in person today if you have:</h3>
+      <h3><svg class="ic-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20Z"/><path d="M12 10v4M12 17.5v.01"/></svg> உடனடியாக மருத்துவமனைக்கு செல்லுங்கள் / See a doctor in person today if you have:</h3>
       <p>கண்கள் மஞ்சள் நிறம் (yellow eyes), இரத்த வாந்தி (vomiting blood), கருப்பு மலம் (black stools), வயிறு / கால் அதிக வீக்கம் (severe swelling), அல்லது குழப்பம் / அதிக தூக்கக்கலக்கம் (confusion). This kit is not for emergencies.</p>
     </div>
   </div>
@@ -325,7 +343,7 @@ footer h3{color:#fff}
 <section class="order" id="order">
   <div class="wrap order-box">
     <aside class="summary">
-      <h3>🛒 Liv-Detox Liver Care Kit</h3>
+      <h3><svg class="ic-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h12L22 7H6.2"/></svg> Liv-Detox Liver Care Kit</h3>
       <ul>
         <li>1 மாத மருந்து – Tablets + Drops</li>
         <li>Doctor consultation – <b>FREE</b></li>
@@ -334,7 +352,7 @@ footer h3{color:#fff}
         <li>FREE home delivery across Tamil Nadu</li>
       </ul>
       <div class="total"><span>Total</span><span><s>₹1,000</s>₹899</span></div>
-      <small>💳 இப்போது பணம் தேவையில்லை. Pay by UPI only after the doctor's call.<br>🚚 Private courier · No Cash on Delivery<br>⏳ Offer till 31 January 2027.</small>
+      <small>இப்போது பணம் தேவையில்லை. Pay by UPI only after the doctor's call.<br>Private courier · No Cash on Delivery<br>Offer till 31 January 2027.</small>
     </aside>
 
     <div>
@@ -391,13 +409,12 @@ footer h3{color:#fff}
         <select id="callTime" name="callTime"><option value="">Any time</option><option>Morning (9 AM – 12 PM)</option><option>Afternoon (12 – 4 PM)</option><option>Evening (4 – 8 PM)</option></select>
 
         <label class="check"><input type="checkbox" id="redflag"> <span>எனக்கு கண்கள் மஞ்சள், இரத்த வாந்தி, கருப்பு மலம் அல்லது அதிக வீக்கம் உள்ளது.<br><span class="en">I have yellow eyes, vomiting blood, black stools or severe swelling.</span></span></label>
-        <div class="redflag-box" id="redflagBox">⚠️ தயவுசெய்து இன்றே அருகிலுள்ள மருத்துவமனைக்கு செல்லுங்கள். These signs need an in-person doctor today – please don't wait for a kit. For advice call <a href="tel:+919514212336">95142 12336</a>.</div>
+        <div class="redflag-box" id="redflagBox">தயவுசெய்து இன்றே அருகிலுள்ள மருத்துவமனைக்கு செல்லுங்கள். These signs need an in-person doctor today – please don't wait for a kit. For advice call <a href="tel:+919514212336">95142 12336</a>.</div>
 
         <label class="check"><input type="checkbox" id="consent" required> <span>என் விவரங்களை Santhi Homeopathy Clinic ஆலோசனை மற்றும் delivery-க்காக பயன்படுத்த ஒப்புக்கொள்கிறேன். <span class="en">I agree to the <a href="policies.html#privacy" target="_blank">privacy policy</a>.</span></span></label>
         <div class="err" data-err="consent"></div>
-        <p class="note" style="font-size:.85rem;color:#5b6b63;margin:.4rem 0 0">📲 ஆர்டருக்குப் பிறகு டெலிவரி, டாக்டர் follow-up மற்றும் refill நினைவூட்டல்களை WhatsApp-ல் அனுப்புவோம். வேண்டாம் என்றால் எப்போது வேண்டுமானாலும் “STOP” என்று reply செய்யுங்கள். <span class="en">We will send delivery updates, doctor follow-ups and refill reminders on WhatsApp. Reply “STOP” anytime to stop them.</span></p>
 
-        <button class="btn btn-order submit" id="submitBtn" type="submit">✅ Order Kit ₹899 – Doctor will call me</button>
+        <button class="btn btn-order submit" id="submitBtn" type="submit">Order Kit ₹899 – Doctor will call me</button>
         <p class="fine">No payment now. You pay ₹899 by UPI only after the doctor confirms the kit suits you.</p>
         <div class="err" id="formErr" style="text-align:center"></div>
       </form>
@@ -419,7 +436,7 @@ footer h3{color:#fff}
       <div>
         <h3>Santhi Homeopathy Clinic</h3>
         <p>Dr. M. Ranjith, BHMS (Reg. No. 7908)<br>No. 7/1-D Main Road, Near Indian Bank,<br>Paramathi, Namakkal District – 637207</p>
-        <p>📞 <a href="tel:+919514212336">95142 12336</a><br>✉️ <a href="mailto:santhihomoeocare@gmail.com">santhihomoeocare@gmail.com</a></p>
+        <p>Phone: <a href="tel:+919514212336">95142 12336</a><br>Email: <a href="mailto:santhihomoeocare@gmail.com">santhihomoeocare@gmail.com</a></p>
       </div>
       <div>
         <h3>Follow</h3>
@@ -438,7 +455,7 @@ footer h3{color:#fff}
 </footer>
 
 <div class="sticky">
-  <a class="btn btn-order" href="#order" data-cta="sticky">🛒 Order Kit ₹899</a>
+  <a class="btn btn-order" href="#order" data-cta="sticky">Order Kit ₹899 →</a>
   <a class="btn btn-wa" data-wa href="#" aria-label="WhatsApp">💬</a>
 </div>
 
@@ -547,7 +564,7 @@ footer h3{color:#fff}
         }
       })
       .catch(function () {
-        btn.disabled = false; btn.textContent = '✅ Order Kit ₹899 – Doctor will call me';
+        btn.disabled = false; btn.textContent = 'Order Kit ₹899 – Doctor will call me';
         document.getElementById('formErr').innerHTML = 'Could not send. Please try again, or <a href="' + wa('Liver Care Kit order (₹899) – ' + d.name + ', ' + d.phone + ', ' + d.district) + '" target="_blank">order on WhatsApp</a>.';
       });
   });
