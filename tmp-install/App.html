@@ -269,7 +269,7 @@ function render(){
   var g=groups();
   var codes=Object.keys(D.kits||{});
   document.getElementById('kits').innerHTML=codes.length>1?['all'].concat(codes).map(function(k){return '<button class="'+(KIT===k?'on':'')+'" onclick="setKit(\''+k+'\')">'+(k==='all'?'All kits':esc(D.kits[k].short))+'</button>';}).join(''):'';
-  document.getElementById('stats').innerHTML=[['To call',g.call.length,'s-call'],['Payment',g.pay.length,'s-pay'],['Dispatch',g.dispatch.length,'s-dispatch'],['Follow-ups',g.fu.length,'s-fu']].map(function(s){return '<div class="stat" onclick="tab(\'today\');setTimeout(function(){var e=document.getElementById(''+s[2]+'\');if(e)e.scrollIntoView({behavior:\'smooth\'});},50)"><b>'+s[1]+'</b><span>'+s[0]+'</span></div>';}).join('');
+  document.getElementById('stats').innerHTML=[['To call',g.call.length,'s-call'],['Payment',g.pay.length,'s-pay'],['Dispatch',g.dispatch.length,'s-dispatch'],['Follow-ups',g.fu.length,'s-fu']].map(function(s){return '<div class="stat" onclick="tab(\'today\');setTimeout(function(){var e=document.getElementById(\''+s[2]+'\');if(e)e.scrollIntoView({behavior:\'smooth\'});},50)"><b>'+s[1]+'</b><span>'+s[0]+'</span></div>';}).join('');
   var h='';
   if(TAB==='today'){
     h+=section('s-call','📞 Consultation calls to make',g.call,'call');
