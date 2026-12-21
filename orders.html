@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Santhi Orders</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0e4a30">
+<link rel="manifest" href="orders.webmanifest">
+<link rel="icon" type="image/png" href="orders-favicon.png">
+<link rel="apple-touch-icon" href="orders-apple.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Santhi Orders">
+<style>
+  html, body { margin: 0; min-height: 100%; background: #F2F8EC; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #16213f; }
+  .wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box; }
+  .card { background: #fff; border: 1px solid #dfe7dc; border-top: 5px solid #2E8B2E; border-radius: 16px; padding: 28px 24px; max-width: 380px; width: 100%; text-align: center; }
+  .card img { width: 120px; height: 120px; border-radius: 50%; }
+  h1 { color: #1B2A6B; font-size: 20px; margin: 12px 0 4px; letter-spacing: .3px; }
+  .sub { color: #1f6e24; font-weight: 600; font-size: 13px; margin: 0 0 18px; }
+  .btn { display: block; background: #2E8B2E; color: #fff; text-decoration: none; font-weight: 700; padding: 14px; border-radius: 10px; font-size: 16px; border: 0; width: 100%; cursor: pointer; }
+  .btn.alt { background: #fff; color: #1B2A6B; border: 1px solid #c9d3ee; margin-top: 10px; font-size: 14px; }
+  .hint { color: #6b7590; font-size: 12.5px; margin-top: 16px; line-height: 1.5; }
+  #opening { display: none; color: #1B2A6B; font-weight: 600; margin-top: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap"><div class="card">
+  <img src="orders-512.png" alt="Santhi Orders app icon" style="border-radius:24px">
+  <h1>Santhi Orders</h1>
+  <p class="sub">Orders · Payments · Dispatch · Follow-ups</p>
+  <a class="btn" id="open" href="https://script.google.com/macros/s/AKfycbz_Sm2MaiJTQJhk0bO4QWY1lhISvvUsESmg5WbNu3KTdywPZ_V6pD_uVhCsZUZai6i8Gw/exec?app=1">Open Santhi Orders</a>
+  <button class="btn alt" id="install" type="button" hidden>Install Santhi Orders app</button>
+  <p id="opening">Opening Santhi Orders…</p>
+  <p class="hint">Private – opens only for santhihomoeocare@gmail.com.<br>To install: tap <b>Install Santhi Orders app</b>, or Chrome ⋮ → <b>Install app</b>.</p>
+</div></div>
+<script>
+  const ws = document.getElementById('open').href;
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone || new URLSearchParams(location.search).get('app') === '1';
+  if (standalone) { document.getElementById('opening').style.display = 'block'; setTimeout(() => location.replace(ws), 400); }
+  let promptEvt = null;
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptEvt = e; document.getElementById('install').hidden = false; });
+  document.getElementById('install').onclick = async () => { if (!promptEvt) return; promptEvt.prompt(); await promptEvt.userChoice; promptEvt = null; document.getElementById('install').hidden = true; };
+</script>
+</body>
+</html>

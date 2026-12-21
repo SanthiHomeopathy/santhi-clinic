@@ -1,0 +1,16 @@
+{
+  "name": "Santhi Orders",
+  "short_name": "Santhi Orders",
+  "description": "Private order, payment, dispatch and follow-up app for Santhi Homeopathy Clinic.",
+  "id": "./orders",
+  "start_url": "./orders.html?app=1",
+  "scope": "./orders",
+  "display": "standalone",
+  "background_color": "#0e4a30",
+  "theme_color": "#0e4a30",
+  "icons": [
+    { "src": "orders-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "orders-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "orders-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
