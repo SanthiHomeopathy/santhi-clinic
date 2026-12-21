@@ -15,11 +15,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <script>
-/* ============ SETTINGS – edit these two lines ============ */
+/* ============ SETTINGS – for a new kit page, change KIT, KIT_NAME and PRICE ============ */
 window.SHC = {
   ORDER_ENDPOINT: 'https://script.google.com/macros/s/AKfycbx35nup0LLmICPxo9gkS0DX2TZZH2-ULm7N7JKcqH4eiI0rLaq7wPk5iItwCFGdeNXxkw/exec', // from Apps Script → Deploy → Web app URL
   PIXEL_ID: '2244522749826995',                                        // Meta Pixel (dataset) ID, numbers only
   WHATSAPP: '919514212336',
+  KIT: 'LK',                                  // kit code – must match KITS in the Apps Script
+  KIT_NAME: 'Liv-Detox Liver Care Kit',
   PRICE: 899
 };
 /* ========================================================= */
@@ -31,7 +33,7 @@ if (window.SHC.PIXEL_ID) {
   document,'script','https://connect.facebook.net/en_US/fbevents.js');
   fbq('init', window.SHC.PIXEL_ID);
   fbq('track', 'PageView');
-  fbq('track', 'ViewContent', {content_name: 'Liv-Detox Liver Care Kit', value: 899, currency: 'INR'});
+  fbq('track', 'ViewContent', {content_name: window.SHC.KIT_NAME, value: window.SHC.PRICE, currency: 'INR'});
 }
 function shcTrack(name, data, opts) { try { if (window.fbq && window.SHC.PIXEL_ID) fbq('track', name, data || {}, opts || {}); } catch (e) {} }
 </script>
@@ -529,6 +531,7 @@ footer h3{color:#fff;font-size:1rem;letter-spacing:.02em}
     if (red.checked) return;
     var fd = new FormData(form);
     var d = {
+      kit: S.KIT,
       website: fd.get('website') || '',
       name: (fd.get('name') || '').trim(),
       phone: String(fd.get('phone') || '').replace(/\D/g, '').slice(-10),
@@ -559,7 +562,7 @@ footer h3{color:#fff;font-size:1rem;letter-spacing:.02em}
       .then(function (res) {
         if (res && res.ok) {
           // Lead event: no health details, only value. eventID = order ID.
-          shcTrack('Lead', { value: S.PRICE, currency: 'INR', content_name: 'Liv-Detox Liver Care Kit' }, { eventID: res.orderId });
+          shcTrack('Lead', { value: S.PRICE, currency: 'INR', content_name: S.KIT_NAME }, { eventID: res.orderId });
           showThanks(res.orderId, d);
         } else {
           if (res && res.error === 'phone') setErr('phone', 'சரியான 10 இலக்க mobile எண்');
