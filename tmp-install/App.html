@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html>
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#0e4a30;--brand2:#166b45;--soft:#eef5f0;--line:#e2eae5;--ink:#14231b;--muted:#5a6a62;--gold:#f4b400;--red:#c62828;--blue:#1565c0}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Plus Jakarta Sans','Noto Sans Tamil',system-ui,sans-serif;background:#f6f9f7;color:var(--ink);font-size:15px;padding-bottom:80px}
+header{background:var(--brand);color:#fff;padding:14px 16px 12px;position:sticky;top:0;z-index:10}
+header h1{margin:0;font-size:1.1rem;font-weight:800;letter-spacing:.02em;display:flex;justify-content:space-between;align-items:center}
+header h1 button{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:10px;padding:6px 10px;font:inherit;font-size:.8rem}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.stat{background:rgba(255,255,255,.12);border-radius:12px;padding:8px 4px;text-align:center;cursor:pointer}
+.stat b{display:block;font-size:1.35rem;line-height:1.1}
+.stat span{font-size:.68rem;opacity:.85}
+.kits{display:flex;gap:6px;margin-top:10px;overflow-x:auto}
+.kits button{flex:none;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-size:.75rem;font-weight:600}
+.kits button.on{background:#f4b400;border-color:#f4b400;color:#1b1b1b}
+.kit{display:inline-block;font-size:.66rem;font-weight:700;background:#fff7e0;color:#7a5b00;border-radius:6px;padding:1px 6px;margin-right:4px;vertical-align:1px}
+main{padding:12px}
+h2{font-size:.95rem;color:var(--brand);margin:18px 4px 8px;display:flex;align-items:center;gap:8px}
+h2 .n{background:var(--brand2);color:#fff;border-radius:999px;font-size:.72rem;padding:1px 8px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.name{font-weight:800;font-size:1.02rem}
+.meta{color:var(--muted);font-size:.82rem;margin-top:2px}
+.pill{font-size:.7rem;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap;background:var(--soft);color:var(--brand)}
+.pill.New{background:#fff3cd;color:#7a5b00}.pill.Called{background:#e3f2fd;color:#0d47a1}.pill.Payment.pending,.pill[data-s="Payment pending"]{background:#ffe0b2;color:#8a4b00}
+.pill[data-s="Paid"]{background:#c8e6c9;color:#1b5e20}.pill[data-s="Dispatched"]{background:#bbdefb;color:#0d47a1}.pill[data-s="Delivered"]{background:#e0e0e0;color:#333}
+.pill[data-s="Not suitable"],.pill[data-s="Cancelled"]{background:#f8d7da;color:#842029}
+.info{font-size:.85rem;margin-top:8px;color:#33443b;line-height:1.5}
+.info b{color:var(--ink)}
+.due{background:#fff7dc;border:1px solid #f1dc93;border-radius:10px;padding:6px 10px;margin-top:8px;font-size:.82rem;font-weight:700;color:#5c4400}
+.late{color:var(--red)}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.btn{border:0;border-radius:10px;padding:9px 12px;font:inherit;font-weight:700;font-size:.82rem;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.b-call{background:var(--soft);color:var(--brand)}
+.b-wa{background:#e7f8ee;color:#0f7a3d}
+.b-main{background:var(--gold);color:#221a00}
+.b-ok{background:var(--brand2);color:#fff}
+.b-ghost{background:#fff;border:1px solid var(--line);color:var(--muted)}
+.b-red{background:#fff;border:1px solid #f3c4c4;color:var(--red)}
+select,input,textarea{font:inherit;font-size:16px;border:1.5px solid #d6e1da;border-radius:10px;padding:9px 10px;background:#fbfdfc;width:100%}
+.inline{display:grid;grid-template-columns:1fr 1.3fr;gap:6px;margin-top:8px}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);z-index:10}
+.tabs button{background:none;border:0;padding:12px 0 14px;font:inherit;font-weight:700;color:var(--muted);font-size:.85rem}
+.tabs button.on{color:var(--brand);box-shadow:inset 0 3px 0 var(--brand2)}
+.olist .card{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px}
+.olist .card.sent{opacity:.55}
+.ohelp{font-size:.8rem;color:var(--muted);margin:6px 4px 0}
+.ocount{background:#fff7e0;color:#6b5000;border-radius:10px;padding:8px 10px;font-size:.82rem;margin:10px 0}
+.chk{display:flex;align-items:center;gap:8px;font-size:.85rem;margin-top:8px}.chk input{width:auto}
+.guide{position:fixed;inset:0;background:var(--bg,#f4f8f5);z-index:50;overflow-y:auto;display:none}
+.guide.on{display:block}
+.guide .gh{position:sticky;top:0;background:var(--brand);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:800}
+.guide .gh button{background:#f4b400;color:#1b1b1b;border:0;border-radius:10px;padding:7px 14px;font:inherit;font-weight:800}
+.guide .gb{max-width:720px;margin:0 auto;padding:6px 14px 40px;font-size:.92rem;line-height:1.55}
+.guide h3{color:var(--brand);font-size:1rem;margin:20px 0 6px}
+.guide .gc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.guide ol,.guide ul{margin:6px 0;padding-left:20px}.guide li{margin:3px 0}
+.guide table{border-collapse:collapse;width:100%;font-size:.85rem}.guide td,.guide th{border:1px solid var(--line);padding:6px 8px;text-align:left}.guide th{background:#e8f2ec}
+.guide .tip{background:#fff7e0;border:1px solid #f3dfa0;border-radius:10px;padding:8px 10px;margin-top:8px;font-size:.85rem}
+.guide .toc a{display:inline-block;margin:3px 4px 3px 0;background:#e8f2ec;color:var(--brand);border-radius:999px;padding:4px 10px;font-size:.8rem;font-weight:700;text-decoration:none}
+.fm label{display:block;font-size:.8rem;font-weight:700;color:var(--muted);margin:12px 0 4px}
+.fm .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fm .chk{font-weight:600;color:#1d2a23}
+.fm .hint{font-size:.78rem;color:var(--muted);margin:4px 0 0}
+.fm .save{width:100%;margin-top:16px;padding:14px;font-size:1rem}
+.via{display:inline-block;font-size:.66rem;font-weight:700;background:#e7f0ff;color:#1b4fa0;border-radius:6px;padding:1px 6px;margin-right:4px;vertical-align:1px}
+.empty{color:var(--muted);text-align:center;padding:14px;font-size:.85rem;background:#fff;border:1px dashed var(--line);border-radius:14px}
+.search{margin:4px 0 10px}
+.toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);background:#14231b;color:#fff;padding:10px 16px;border-radius:12px;font-size:.85rem;display:none;z-index:20}
+.loading{text-align:center;padding:40px;color:var(--muted)}
+details.more summary{cursor:pointer;color:var(--brand2);font-weight:700;font-size:.8rem;margin-top:8px}
+.wa-ic{width:16px;height:16px}
+.stopped{opacity:.6}
+</style>
+</head>
+<body>
+<header>
+  <h1>Santhi Orders <span><button onclick="openAdd()">➕ Add order</button> <button onclick="openGuide()">📖 Guide</button> <button onclick="load()">↻ Refresh</button></span></h1>
+  <div class="stats" id="stats"></div>
+  <div class="kits" id="kits"></div>
+</header>
+<main id="main"><div class="loading">Loading…</div></main>
+<nav class="tabs">
+  <button id="t-today" class="on" onclick="tab('today')">Today</button>
+  <button id="t-orders" onclick="tab('orders')">All orders</button>
+  <button id="t-patients" onclick="tab('patients')">Patients</button>
+  <button id="t-offers" onclick="tab('offers')">Offers</button>
+</nav>
+<div class="guide" id="guide">
+<div class="gh"><span>📖 Santhi Orders – User guide</span><button onclick="closeGuide()">✕ Close</button></div>
+<div class="gb">
+<div class="toc"><a href="javascript:void 0" onclick="document.getElementById('g-day').scrollIntoView({behavior:'smooth'})">Daily routine</a><a href="javascript:void 0" onclick="document.getElementById('g-call').scrollIntoView({behavior:'smooth'})">1 · Call</a><a href="javascript:void 0" onclick="document.getElementById('g-pay').scrollIntoView({behavior:'smooth'})">2 · Payment</a><a href="javascript:void 0" onclick="document.getElementById('g-disp').scrollIntoView({behavior:'smooth'})">3 · Dispatch</a><a href="javascript:void 0" onclick="document.getElementById('g-fu').scrollIntoView({behavior:'smooth'})">4 · Follow-ups</a><a href="javascript:void 0" onclick="document.getElementById('g-add').scrollIntoView({behavior:'smooth'})">Add order</a><a href="javascript:void 0" onclick="document.getElementById('g-more').scrollIntoView({behavior:'smooth'})">More menu</a><a href="javascript:void 0" onclick="document.getElementById('g-tabs').scrollIntoView({behavior:'smooth'})">Other tabs</a><a href="javascript:void 0" onclick="document.getElementById('g-offers').scrollIntoView({behavior:'smooth'})">Offers</a><a href="javascript:void 0" onclick="document.getElementById('g-kits').scrollIntoView({behavior:'smooth'})">Kits</a><a href="javascript:void 0" onclick="document.getElementById('g-know').scrollIntoView({behavior:'smooth'})">Good to know</a><a href="javascript:void 0" onclick="document.getElementById('g-help').scrollIntoView({behavior:'smooth'})">Problems</a></div>
+
+<h3 id="g-day">☀️ Your daily routine</h3>
+<div class="gc">
+<p>Open the app and work through the <b>Today</b> tab from top to bottom. The four numbers at the top show what's waiting. Tap a number to jump to that section.</p>
+<ol><li><b>📞 To call</b>: new orders waiting for the doctor's consultation call</li>
+<li><b>💰 Payment</b>: people you've sent UPI details to</li>
+<li><b>📦 Dispatch</b>: paid orders to pack and send</li>
+<li><b>🩺 Follow-ups</b>: WhatsApp check-ins due today (late ones are marked in red)</li></ol>
+<p>New website and ad orders appear in <b>To call</b> by themselves. Tap <b>↻ Refresh</b> to load the latest. You also get an email for every new order, and a summary email at about 8 AM.</p>
+<div class="tip">💡 Every WhatsApp button opens WhatsApp with the message already typed. Check it, then press Send. Nothing is sent until you press Send.</div>
+</div>
+
+<h3 id="g-call">1 · 📞 New order – consultation call</h3>
+<div class="gc">
+<p>Each card shows name, kit, age/gender, current medicines and the best time to call.</p>
+<ul><li><b>📞 number</b>: calls the customer.</li>
+<li><b>Message</b>: opens WhatsApp with a "we'll call you for your consultation" message (useful if they don't pick up).</li>
+<li><b>Mark called</b>: you've called but not decided yet. The order stays in To call.</li>
+<li><b>✓ Suitable – send UPI</b>: the kit suits them. WhatsApp opens with the amount, UPI ID and their personal <b>pay link (QR code)</b>. The order moves to Payment.</li>
+<li><b>Not suitable</b>: the kit doesn't suit them. The order closes and they pay nothing.</li></ul>
+</div>
+
+<h3 id="g-pay">2 · 💰 Payment</h3>
+<div class="gc">
+<p>The customer pays by scanning the QR, using the "Pay with UPI app" button or typing the UPI ID. The amount and Order ID come filled in. They then send you a screenshot on WhatsApp.</p>
+<ol><li>Check that the money arrived in your <b>clinic UPI account</b> and the amount is right. Don't rely on the screenshot alone.</li>
+<li>Tap <b>💰 Payment received</b>. The order is marked Paid with today's date, Meta is told a sale happened (this helps your ads), and the order moves to Dispatch.</li></ol>
+<ul><li><b>Resend UPI</b>: sends the payment message again.</li>
+<li><b>Cancel</b>: the customer changed their mind or didn't pay.</li></ul>
+<div class="tip">⚠️ Tap "Payment received" only after the money is really in your account. It reports a sale to Meta.</div>
+</div>
+
+<h3 id="g-disp">3 · 📦 Pack & dispatch</h3>
+<div class="gc">
+<p>The card shows the full address and pincode for the parcel label.</p>
+<ol><li>Pick the courier (<b>ST Courier</b> is already selected).</li>
+<li>Type or paste the tracking / AWB number.</li>
+<li>Tap <b>📦 Dispatched – send tracking</b>. WhatsApp opens with the courier, tracking number and, for ST Courier, the tracking website. The Sheet is updated and the follow-up schedule starts from today.</li></ol>
+<p>When the customer confirms they've received it, open <b>More → Mark delivered</b> (optional).</p>
+</div>
+
+<h3 id="g-fu">4 · 🩺 Follow-ups</h3>
+<div class="gc">
+<p>These appear automatically, counted from the dispatch date:</p>
+<div id="guideFu"></div>
+<ul><li><b>Send</b>: opens WhatsApp with the follow-up message in Tamil (with the STOP line).</li>
+<li><b>✓ Done</b>: marks it finished (after sending, or after you've spoken to them).</li>
+<li><b>Skip</b>: not needed this time.</li></ul>
+<p>At the 2-month review, invite them to the clinic and use <b>Add to clinic patients</b> if they agree.</p>
+</div>
+
+<h3 id="g-add">➕ Adding an order yourself</h3>
+<div class="gc"><p>When someone messages you on WhatsApp, Instagram or Messenger, or phones you, tap <b>➕ Add order</b> at the top. Choose where they came from, fill in at least their name and phone (the address can come later through <b>More → ✏️ Edit details</b>) and tap <b>Save order</b>. The order gets a normal ID and appears in <b>📞 To call</b>, then follows the same steps.</p><p>Leave <b>Count as a lead in Meta</b> ticked for people who probably came from your ads. Untick it for friends and old patients. If they pay later, the sale is also sent to Meta.</p></div>
+
+<h3 id="g-more">⋯ The "More" menu on every order</h3>
+<div class="gc"><ul>
+<li>Shows address, paid / dispatch dates, follow-ups done, last contact and notes.</li>
+<li><b>Change status</b>: set any status by hand (for example, correct a mistake).</li>
+<li><b>Add a note + Enter</b>: saves a dated note (for example, "LFT report received").</li>
+<li><b>🏥 Add to clinic patients</b>: copies them into the Patients list with an ID like SHC-P-0001.</li>
+<li><b>Customer said STOP</b>: if they reply STOP, tap this. All WhatsApp buttons and offers for that person disappear. Tap <b>Undo STOP</b> if they want messages again.</li></ul></div>
+
+<h3 id="g-tabs">🗂 Other tabs</h3>
+<div class="gc"><ul>
+<li><b>All orders</b>: every order, newest first. Search by name, phone, district, order ID, status or kit.</li>
+<li><b>Patients</b>: your clinic patient list, with Call and WhatsApp. "Open the Google Sheet" at the bottom opens the full spreadsheet.</li></ul></div>
+
+<h3 id="g-offers">📣 Offers – messages about new kits</h3>
+<div class="gc"><ol>
+<li>Choose who gets it: buyers who received a kit, everyone who paid, clinic patients, or everyone who ordered.</li>
+<li>Write your message. <b>{n}</b> becomes each person's name, and the STOP line is added automatically.</li>
+<li>Tap <b>Send</b> on each person. Sent cards show "Sent ✓".</li></ol>
+<p>People marked STOP never appear. Each phone number appears once. "Skip people who got an offer in the last 7 days" stops repeat messages.</p>
+<div class="tip">⚠️ Send no more than about 30–40 offers a day, so WhatsApp doesn't flag your number. Replace the [புதிய kit…] placeholder with your real offer.</div></div>
+
+<h3 id="g-kits">🧴 More than one kit</h3>
+<div class="gc"><p>Each order shows a kit tag (for example, Liv-Detox Kit). Order IDs show the kit too: SHC-<b>LK</b>-0001. When you have a second kit, buttons appear under the top numbers. Tap a kit to see only its orders (this works on every tab, including Offers). Messages always use the right kit name and price.</p></div>
+
+<h3 id="g-know">ℹ️ Good to know</h3>
+<div class="gc"><ul>
+<li>Everything is saved in your Google Sheet (Orders tab and Patients tab). The app is just an easier way to use it.</li>
+<li>If you edit the Sheet directly, <b>don't rename or move the column headings</b>. The app finds data by heading name.</li>
+<li>The app opens only for <b>santhihomoeocare@gmail.com</b>. Patient details are never on the public website.</li>
+<li>Customers' pay page: santhihomeopathy.github.io/santhi-clinic/pay.html. QR and UPI ID are for your clinic account.</li>
+<li>Test orders: name them "TEST…" and tap Cancel afterwards so they don't appear in lists or emails.</li></ul></div>
+
+<h3 id="g-help">🛠 If something goes wrong</h3>
+<div class="gc"><ul>
+<li><b>Nothing loads, or an "Error" message:</b> tap ↻ Refresh. Check your internet. Make sure Chrome is signed in as santhihomoeocare@gmail.com.</li>
+<li><b>"Private page. Sign in with the clinic Google account":</b> you're signed in to a different Gmail. Switch account in Chrome.</li>
+<li><b>WhatsApp doesn't open:</b> make sure WhatsApp is installed. On a computer, WhatsApp Web opens instead.</li>
+<li><b>A new order isn't showing:</b> tap Refresh. It's also in your email and in the Sheet.</li>
+<li>For changes or new kits, ask Claude.</li></ul></div>
+</div></div>
+<div class="guide" id="addf">
+<div class="gh"><span id="addTitle">➕ Add order (direct message / call)</span><button onclick="closeAdd()">✕ Close</button></div>
+<div class="gb fm"><div class="gc">
+<div id="addOnly">
+<label>Came through *</label><select id="f-channel"></select>
+<label>Did they see our ad?</label><select id="f-fromAd"><option value="yes">Yes – saw our ad</option><option value="notsure" selected>Not sure</option><option value="no">No (friend, old patient, etc.)</option></select>
+<label>Kit</label><select id="f-kit"></select>
+</div>
+<label>Name *</label><input id="f-name" maxlength="80" autocomplete="off">
+<label>Phone (10 digits) *</label><input id="f-phone" type="tel" inputmode="numeric" maxlength="14" autocomplete="off">
+<div class="two"><div><label>Age</label><input id="f-age" inputmode="numeric" maxlength="3"></div><div><label>Gender</label><select id="f-gender"><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select></div></div>
+<label>District</label><select id="f-district"><option value="">Select</option><option>Ariyalur</option><option>Chengalpattu</option><option>Chennai</option><option>Coimbatore</option><option>Cuddalore</option><option>Dharmapuri</option><option>Dindigul</option><option>Erode</option><option>Kallakurichi</option><option>Kancheepuram</option><option>Kanniyakumari</option><option>Karur</option><option>Krishnagiri</option><option>Madurai</option><option>Mayiladuthurai</option><option>Nagapattinam</option><option>Namakkal</option><option>Nilgiris</option><option>Perambalur</option><option>Pudukkottai</option><option>Ramanathapuram</option><option>Ranipet</option><option>Salem</option><option>Sivaganga</option><option>Tenkasi</option><option>Thanjavur</option><option>Theni</option><option>Thoothukudi</option><option>Tiruchirappalli</option><option>Tirunelveli</option><option>Tirupathur</option><option>Tiruppur</option><option>Tiruvallur</option><option>Tiruvannamalai</option><option>Tiruvarur</option><option>Vellore</option><option>Viluppuram</option><option>Virudhunagar</option><option>Puducherry</option></select>
+<label>Pincode</label><input id="f-pincode" inputmode="numeric" maxlength="6">
+<label>Full address</label><textarea id="f-address" rows="3" maxlength="400" placeholder="You can add this later with Edit details"></textarea>
+<label>Current medicines</label><textarea id="f-medicines" rows="2" maxlength="300" placeholder="BP tablet, Sugar tablet, Thyroid or any current medications"></textarea>
+<label>Best time to call</label><select id="f-callTime"><option>Any time</option><option>Morning (9 AM – 12 PM)</option><option>Afternoon (12 – 4 PM)</option><option>Evening (4 – 8 PM)</option></select>
+<div id="addOnly2">
+<label>Note (optional)</label><input id="f-note" maxlength="300" placeholder="e.g. asked about price on WhatsApp">
+<label class="chk"><input type="checkbox" id="f-metaLead" checked style="width:auto"> Count as a lead in Meta</label>
+<p class="hint">Sends a Lead to Meta with their phone number (scrambled), marked as coming from chat / phone call. Meta credits your ads when it can match the person. Untick for friends or old patients who didn't come from an ad.</p>
+</div>
+<button class="btn b-ok save" id="f-save" onclick="saveAdd()">Save order</button>
+</div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+var D = null, TAB = 'today', Q = '', KIT = 'all';
+var WA_IC = '<svg class="wa-ic" viewBox="0 0 24 24"><path fill="#25D366" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.28-.2-.57-.35M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88a9.88 9.88 0 0 1 9.88 9.89c0 5.45-4.44 9.88-9.88 9.88M20.46 3.49A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.42"/></svg>';
+
+var FU_MSG = {
+  DEL: 'வணக்கம் {n}, Santhi Homeopathy-லிருந்து 🙏 உங்கள் {k} கிடைத்ததா? டாக்டர் சொன்ன அளவில் மருந்தை எடுத்துக்கொள்ளுங்கள். எடுக்கும் முறையில் சந்தேகம் இருந்தால் இங்கே கேளுங்கள்.',
+  W1: 'வணக்கம் {n}, Santhi Homeopathy-லிருந்து வாரந்திர follow-up 🌿 இந்த வாரம் எப்படி இருக்கிறீர்கள்? மருந்து சரியாக எடுக்கிறீர்களா? Diet chart பின்பற்ற முடிகிறதா? ஏதேனும் மாற்றம் / சிரமம் இருந்தால் சொல்லுங்கள் – டாக்டர் பார்த்து பதில் தருவார்.',
+  REF: 'வணக்கம் {n}, உங்கள் {k} மருந்து இன்னும் சில நாட்களில் முடியப்போகிறது. தொடர வேண்டுமா? Refill-க்கு "YES" என்று reply செய்யுங்கள் – டாக்டர் பேசிய பின் அனுப்புவோம்.',
+  W4: 'வணக்கம் {n}, ஒரு மாதம் நிறைவு 🎉 1-month review-க்காக டாக்டர் உங்களிடம் பேச விரும்புகிறார். எந்த நேரம் வசதி? சமீபத்திய report (LFT / Lipid / Scan) இருந்தால் இங்கே அனுப்புங்கள்.',
+  REV: 'வணக்கம் {n}, உங்கள் 2 மாத இலவச follow-up நிறைவு பெறுகிறது 🙏 தொடர்ந்து முழுமையான சிகிச்சைக்கு Santhi Homeopathy Clinic, Paramathi-க்கு வரலாம் அல்லது appointment book செய்யலாம்: santhihomeopathy.github.io/santhi-clinic\nஉங்களை எங்கள் clinic patient-ஆக பதிவு செய்யட்டுமா?'
+};
+FU_MSG.W2 = FU_MSG.W3 = FU_MSG.W6 = FU_MSG.W8 = FU_MSG.W1;
+var STOP_LINE = '\n\n(இந்த நினைவூட்டல்கள் வேண்டாம் என்றால் STOP என்று reply செய்யுங்கள்)';
+
+function msgCall(o){return 'வணக்கம் '+o.name+', Santhi Homeopathy Clinic-லிருந்து பேசுகிறோம். உங்கள் '+K(o).short+' order ('+o.id+') பற்றி டாக்டர் ஆலோசனைக்காக அழைக்கிறோம். எப்போது பேசலாம்?';}
+function msgPay(o){return 'வணக்கம் '+o.name+', டாக்டர் ஆலோசனைக்கு நன்றி. '+K(o).short+' ('+o.id+') – ₹'+o.amount+'\nUPI ID: '+D.upi+' (Santhi Homeopathy)\nQR code / UPI app-ல் பணம் செலுத்த: '+payUrl(o)+'\nபணம் செலுத்திய பின் screenshot-ஐ இங்கே அனுப்புங்கள். 1–2 நாட்களில் dispatch செய்யப்படும்.\nநாங்கள் ஒருபோதும் உங்கள் UPI PIN / OTP கேட்க மாட்டோம்.';}
+var TRACK_URL={'ST Courier':'https://stcourier.com/track/shipment'};
+function msgDispatch(o){var tu=TRACK_URL[o.courier];return 'வணக்கம் '+o.name+', உங்கள் '+K(o).short+' ('+o.id+') அனுப்பப்பட்டது 📦\nCourier: '+(o.tracking||'')+'\n'+(tu&&o.awb?'Track செய்ய: '+tu+'\n(இந்த பக்கத்தில் AWB எண் '+o.awb+' ஐ type செய்யுங்கள்)\n':'')+'3–5 நாட்களில் கிடைக்கும். கிடைத்தவுடன் இங்கே தெரிவியுங்கள். நன்றி!';}
+function msgFU(o,code){return (FU_MSG[code]||FU_MSG.W1).replace('{n}',o.name).replace('{k}',K(o).short)+STOP_LINE;}
+function payUrl(o){return 'https://santhihomeopathy.github.io/santhi-clinic/pay.html?o='+encodeURIComponent(o.id)+'&a='+o.amount+'&k='+encodeURIComponent(K(o).short);}
+function K(o){return (D.kits&&D.kits[o.kit])||{short:'Kit',name:'Kit'};}
+var OA='delivered',OSKIP=true,OMSG='வணக்கம் {n}, Santhi Homeopathy Clinic-லிருந்து 🙏\n[புதிய kit / offer பற்றி இங்கே எழுதுங்கள்]\nவிவரங்கள் & order: https://santhihomeopathy.github.io/santhi-clinic/kits.html?utm_source=whatsapp&utm_medium=offer';
+var OFFER_STOP='\n\n(இந்த messages வேண்டாம் என்றால் STOP என்று reply செய்யுங்கள்)';
+function offerList(){
+  var seen={},out=[];
+  D.orders.forEach(function(o){
+    if(o.stop||!inKit(o))return;
+    var s=o.status;
+    if(OA==='delivered'&&s!=='Delivered'&&s!=='Dispatched')return;
+    if(OA==='paid'&&['Paid','Dispatched','Delivered'].indexOf(s)<0)return;
+    if(OA==='patients'&&!o.patientId)return;
+    if(OA==='all'&&(s==='Cancelled'||s==='Not suitable'))return;
+    var p=String(o.phone).slice(-10);if(seen[p])return;seen[p]=1;out.push(o);
+  });
+  var stopped={};D.orders.forEach(function(o){if(o.stop)stopped[String(o.phone).slice(-10)]=1;});
+  return out.filter(function(o){return !stopped[String(o.phone).slice(-10)]&&!(OSKIP&&o.lastOfferMs&&o.lastOffer!==D.today&&D.now-o.lastOfferMs<7*86400000);});
+}
+function renderOffers(){
+  var el=document.getElementById('olist');if(!el)return;
+  var list=offerList(),sentToday=D.orders.filter(function(o){return o.lastOffer===D.today;}).length;
+  document.getElementById('ocount').innerHTML='<div class="ocount"><b>'+list.length+'</b> people · sent today: <b>'+sentToday+'</b>. Send about 30–40 a day at most, so WhatsApp doesn\'t flag your number.</div>';
+  el.innerHTML=list.length?list.map(function(o){var sent=o.lastOffer===D.today;return '<div class="card'+(sent?' sent':'')+'"><div><div class="name">'+esc(o.name)+'</div><div class="meta"><span class="kit">'+esc(K(o).short)+'</span>'+esc(o.district)+' · '+esc(o.status)+(o.lastOffer?' · last offer '+esc(o.lastOffer):'')+'</div></div><button class="btn b-wa" onclick="sendOffer(\''+o.id+'\')">'+WA_IC+(sent?' Sent ✓':' Send')+'</button></div>';}).join(''):'<div class="empty">Nobody in this group yet.</div>';
+}
+function sendOffer(id){
+  var o=byId(id);
+  if(OMSG.indexOf('[புதிய kit')>-1&&!confirm('The message still has the placeholder text. Send anyway?'))return;
+  wa(o.phone,OMSG.replace(/\{n\}/g,o.name)+OFFER_STOP);
+  google.script.run.withFailureHandler(function(e){toast('Not saved: '+e.message);}).appOfferSent(id);
+  D.orders.forEach(function(x){if(String(x.phone).slice(-10)===String(o.phone).slice(-10)){x.lastOffer=D.today;x.lastOfferMs=D.now;}});
+  renderOffers();
+}
+function openGuide(){
+  var fu=(D&&D.followups)||[];
+  document.getElementById('guideFu').innerHTML=fu.length?'<table><tr><th>Day after dispatch</th><th>Follow-up</th></tr>'+fu.map(function(f){return '<tr><td>Day '+f.day+'</td><td>'+esc(f.label)+'</td></tr>';}).join('')+'</table>':'';
+  document.getElementById('guide').className='guide on';document.getElementById('guide').scrollTop=0;
+}
+function closeGuide(){document.getElementById('guide').className='guide';}
+var EDIT_ID=null;
+function openAdd(id){
+  if(!D){toast('Still loading…');return;}
+  EDIT_ID=id||null;var o=id?byId(id):null;
+  document.getElementById('addTitle').textContent=o?'✏️ Edit details – '+o.id:'➕ Add order (direct message / call)';
+  document.getElementById('addOnly').style.display=o?'none':'';document.getElementById('addOnly2').style.display=o?'none':'';
+  var ch=D.channels||{};document.getElementById('f-channel').innerHTML=Object.keys(ch).map(function(k){return '<option value="'+k+'">'+esc(ch[k].label)+'</option>';}).join('');
+  var ks=D.kits||{};document.getElementById('f-kit').innerHTML=Object.keys(ks).map(function(k){return '<option value="'+k+'">'+esc(ks[k].name)+' – ₹'+ks[k].price+'</option>';}).join('');
+  if(KIT!=='all')document.getElementById('f-kit').value=KIT;
+  var v=function(f,x){document.getElementById('f-'+f).value=x||'';};
+  v('name',o&&o.name);v('phone',o&&o.phone);v('age',o&&o.age);v('gender',o&&o.gender);v('district',o&&o.district);v('pincode',o&&o.pincode);
+  v('address',o&&o.address);v('medicines',o&&o.meds);v('note','');
+  document.getElementById('f-callTime').value=(o&&o.callTime)||'Any time';
+  if(!o){document.getElementById('f-fromAd').value='notsure';document.getElementById('f-metaLead').checked=true;}
+  document.getElementById('f-save').disabled=false;
+  var g=document.getElementById('addf');g.className='guide on';g.scrollTop=0;
+}
+function closeAdd(){document.getElementById('addf').className='guide';EDIT_ID=null;}
+function fval(f){return document.getElementById('f-'+f).value.trim();}
+function saveAdd(){
+  var d={name:fval('name'),phone:fval('phone').replace(/\D/g,'').slice(-10),age:fval('age'),gender:fval('gender'),district:fval('district'),pincode:fval('pincode'),address:fval('address'),medicines:fval('medicines'),callTime:fval('callTime')};
+  if(!d.name){toast('Enter the name');return;}
+  if(!/^[6-9]\d{9}$/.test(d.phone)){toast('Enter a 10-digit mobile number');return;}
+  var btn=document.getElementById('f-save');
+  if(EDIT_ID){btn.disabled=true;toast('Saving…');google.script.run.withSuccessHandler(function(x){D=x;closeAdd();render();toast('Details updated');}).withFailureHandler(function(e){btn.disabled=false;toast('Error: '+e.message);}).appEditOrder(EDIT_ID,d);return;}
+  var dup=D.orders.filter(function(o){return String(o.phone).slice(-10)===d.phone&&o.status!=='Cancelled'&&o.status!=='Not suitable';})[0];
+  if(dup&&!confirm('This number already has order '+dup.id+' ('+dup.status+'). Add another order anyway?'))return;
+  d.channel=fval('channel');d.fromAd=fval('fromAd');d.kit=fval('kit');d.note=fval('note');d.metaLead=document.getElementById('f-metaLead').checked;
+  btn.disabled=true;toast('Saving…');
+  google.script.run.withSuccessHandler(function(r){D=r.data;closeAdd();tab('today');toast('Added '+r.orderId+(d.metaLead?(/^sent/.test(r.lead)?' · Meta lead sent ✓':' · Meta: '+r.lead):''));}).withFailureHandler(function(e){btn.disabled=false;toast('Error: '+e.message);}).appAddOrder(d);
+}
+function viaTag(o){var c=D.channels&&D.channels[o.source];return c?'<span class="via">via '+esc(c.label)+'</span>':'';}
+function inKit(o){return KIT==='all'||o.kit===KIT;}
+function setKit(k){KIT=k;render();}
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function toast(t){var e=document.getElementById('toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(function(){e.style.display='none';},2200);}
+function wa(phone,text,id){if(id)google.script.run.appContacted(id);window.open('https://wa.me/91'+String(phone).slice(-10)+'?text='+encodeURIComponent(text),'_blank');}
+function call(phone){window.open('tel:+91'+String(phone).slice(-10),'_top');}
+function byId(id){return D.orders.filter(function(o){return o.id===id;})[0];}
+function run(fn,args,msg){toast('Saving…');var r=google.script.run.withSuccessHandler(function(d){D=d;render();toast(msg||'Saved');}).withFailureHandler(function(e){toast('Error: '+e.message);});r[fn].apply(r,args);}
+
+function load(){google.script.run.withSuccessHandler(function(d){D=d;render();}).withFailureHandler(function(e){document.getElementById('main').innerHTML='<div class="empty">Could not load: '+esc(e.message)+'</div>';}).appData();}
+function tab(t){TAB=t;['today','orders','patients','offers'].forEach(function(x){document.getElementById('t-'+x).className=x===t?'on':'';});render();window.scrollTo(0,0);}
+
+function groups(){
+  var g={call:[],pay:[],dispatch:[],fu:[]};
+  D.orders.forEach(function(o){
+    if(!inKit(o))return;
+    if(o.status==='New'||o.status==='Called')g.call.push(o);
+    else if(o.status==='Payment pending')g.pay.push(o);
+    else if(o.status==='Paid')g.dispatch.push(o);
+    if(o.due.length)g.fu.push(o);
+  });
+  g.call.reverse();g.pay.reverse();g.dispatch.reverse();
+  return g;
+}
+
+function render(){
+  var g=groups();
+  var codes=Object.keys(D.kits||{});
+  document.getElementById('kits').innerHTML=codes.length>1?['all'].concat(codes).map(function(k){return '<button class="'+(KIT===k?'on':'')+'" onclick="setKit(\''+k+'\')">'+(k==='all'?'All kits':esc(D.kits[k].short))+'</button>';}).join(''):'';
+  document.getElementById('stats').innerHTML=[['To call',g.call.length,'s-call'],['Payment',g.pay.length,'s-pay'],['Dispatch',g.dispatch.length,'s-dispatch'],['Follow-ups',g.fu.length,'s-fu']].map(function(s){return '<div class="stat" onclick="tab(\'today\');setTimeout(function(){var e=document.getElementById(\''+s[2]+'\');if(e)e.scrollIntoView({behavior:\'smooth\'});},50)"><b>'+s[1]+'</b><span>'+s[0]+'</span></div>';}).join('');
+  var h='';
+  if(TAB==='today'){
+    h+=section('s-call','📞 Consultation calls to make',g.call,'call');
+    h+=section('s-pay','💰 Waiting for UPI payment',g.pay,'pay');
+    h+=section('s-dispatch','📦 Paid – pack & dispatch',g.dispatch,'dispatch');
+    h+=section('s-fu','🩺 Follow-ups due',g.fu,'fu');
+  } else if(TAB==='orders'){
+    h+='<input class="search" placeholder="Search name, phone, district, order ID…" value="'+esc(Q)+'" oninput="Q=this.value;renderList()">';
+    h+='<div id="list"></div>';
+  } else if(TAB==='offers'){
+    h+='<h2>📣 Send an offer</h2><div class="card">';
+    h+='<label class="meta">Who should get it?</label><select onchange="OA=this.value;renderOffers()">'+[['delivered','Buyers who received a kit'],['paid','Everyone who paid'],['patients','Clinic patients'],['all','Everyone who ordered (not cancelled / not suitable)']].map(function(a){return '<option value="'+a[0]+'"'+(OA===a[0]?' selected':'')+'>'+a[1]+'</option>';}).join('')+'</select>';
+    h+='<label class="chk"><input type="checkbox"'+(OSKIP?' checked':'')+' onchange="OSKIP=this.checked;renderOffers()"> Skip people who got an offer in the last 7 days</label>';
+    h+='<label class="meta" style="display:block;margin-top:10px">Message ({n} = their name). The STOP line is added automatically.</label><textarea rows="7" oninput="OMSG=this.value">'+esc(OMSG)+'</textarea>';
+    h+='<p class="ohelp">To send to buyers of one kit only, use the kit buttons at the top.</p></div>';
+    h+='<div id="ocount"></div><div class="olist" id="olist"></div>';
+  } else {
+    h+='<h2>🏥 Clinic patients <span class="n">'+D.patients.length+'</span></h2>';
+    h+=D.patients.length?D.patients.map(function(p){return '<div class="card"><div class="top"><div><div class="name">'+esc(p.name)+'</div><div class="meta">'+esc(p.id)+' · '+esc(p.district)+' · '+esc(p.age)+(p.gender?' / '+esc(p.gender):'')+'</div><div class="meta">Added '+esc(p.added)+' from order '+esc(p.order)+'</div></div></div><div class="row"><button class="btn b-call" onclick="call(\''+p.phone+'\')">📞 Call</button><button class="btn b-wa" onclick="wa(\''+p.phone+'\',\'வணக்கம் '+esc(p.name).replace(/\'/g,'')+', Santhi Homeopathy Clinic-லிருந்து…\')">'+WA_IC+' WhatsApp</button></div></div>';}).join(''):'<div class="empty">No patients yet. Use “Add to clinic patients” on any order.</div>';
+    h+='<p style="text-align:center;margin:20px 0"><a class="btn b-ghost" href="'+D.sheetUrl+'" target="_blank">Open the Google Sheet</a></p>';
+  }
+  document.getElementById('main').innerHTML=h;
+  if(TAB==='orders')renderList();
+  if(TAB==='offers')renderOffers();
+}
+function renderList(){
+  var q=Q.toLowerCase().trim();
+  var list=D.orders.filter(function(o){return inKit(o)&&(!q||[o.name,o.phone,o.district,o.id,o.status,K(o).short].join(' ').toLowerCase().indexOf(q)>-1);});
+  document.getElementById('list').innerHTML=list.length?list.map(function(o){return card(o,'all');}).join(''):'<div class="empty">No orders found.</div>';
+}
+function section(id,title,arr,mode){
+  return '<h2 id="'+id+'">'+title+' <span class="n">'+arr.length+'</span></h2>'+(arr.length?arr.map(function(o){return card(o,mode);}).join(''):'<div class="empty">Nothing here right now.</div>');
+}
+
+function card(o,mode){
+  var id=o.id, s='';
+  s+='<div class="card'+(o.stop?' stopped':'')+'"><div class="top"><div><div class="name">'+esc(o.name)+'</div><div class="meta"><span class="kit">'+esc(K(o).short)+'</span>'+viaTag(o)+esc(id)+' · '+esc(o.date)+' · '+esc(o.district)+'</div></div><span class="pill" data-s="'+esc(o.status)+'">'+esc(o.status)+'</span></div>';
+  s+='<div class="info"><b>Age/Gender:</b> '+esc(o.age)+(o.gender?' / '+esc(o.gender):'')+(o.callTime?' · <b>Call:</b> '+esc(o.callTime):'')+(o.meds?'<br><b>Medicines:</b> '+esc(o.meds):'')+(o.tracking?'<br><b>Courier:</b> '+esc(o.tracking):'')+(o.patientId?'<br><b>Clinic patient:</b> '+esc(o.patientId):'')+(o.stop?'<br><b style="color:#c62828">WhatsApp STOP – do not message</b>':'')+'</div>';
+  // main actions
+  s+='<div class="row"><button class="btn b-call" onclick="call(\''+o.phone+'\')">📞 '+esc(o.phone)+'</button>';
+  if(mode==='call'){
+    s+=waBtn(o,'msgCall','Message');
+    if(o.status==='New')s+='<button class="btn b-ghost" onclick="run(\'appSetStatus\',[\''+id+'\',\'Called\'])">Mark called</button>';
+    s+='</div><div class="row"><button class="btn b-main" onclick="payNow(\''+id+'\')">✓ Suitable – send UPI</button><button class="btn b-red" onclick="if(confirm(\'Mark as Not suitable?\'))run(\'appSetStatus\',[\''+id+'\',\'Not suitable\'])">Not suitable</button>';
+  } else if(mode==='pay'){
+    s+=waBtn(o,'msgPay','Resend UPI');
+    s+='</div><div class="row"><button class="btn b-ok" onclick="run(\'appSetStatus\',[\''+id+'\',\'Paid\'],\'Marked Paid – Meta sale sent\')">💰 Payment received</button><button class="btn b-red" onclick="if(confirm(\'Cancel this order?\'))run(\'appSetStatus\',[\''+id+'\',\'Cancelled\'])">Cancel</button>';
+  } else if(mode==='dispatch'){
+    s+='</div><div class="info"><b>Address:</b> '+esc(o.address)+' – '+esc(o.pincode)+'</div><div class="inline"><select id="cr-'+id+'"><option>ST Courier</option><option>Professional Couriers</option><option>DTDC</option><option>Delhivery</option><option>India Post</option><option>Other</option></select><input id="tr-'+id+'" placeholder="Tracking number"></div><div class="row"><button class="btn b-ok" onclick="dispatchNow(\''+id+'\')">📦 Dispatched – send tracking</button>';
+  } else if(mode==='fu'){
+    s+='</div>';
+    o.due.forEach(function(f){
+      s+='<div class="due">'+esc(f.label)+' (day '+f.day+')'+(f.late>2?' <span class="late">· '+f.late+' days late</span>':'')+'<div class="row" style="margin-top:6px">'+(o.stop?'':'<button class="btn b-wa" onclick="wa(\''+o.phone+'\',msgFU(byId(\''+id+'\'),\''+f.code+'\'),\''+id+'\')">'+WA_IC+' Send</button>')+'<button class="btn b-ok" onclick="run(\'appFollowup\',[\''+id+'\',\''+f.code+'\',false],\'Follow-up done\')">✓ Done</button><button class="btn b-ghost" onclick="run(\'appFollowup\',[\''+id+'\',\''+f.code+'\',true],\'Skipped\')">Skip</button></div></div>';
+    });
+    s+='<div class="row">';
+  } else {
+    s+=waBtn(o,null,'WhatsApp');
+  }
+  s+='</div>';
+  // more
+  s+='<details class="more"><summary>More</summary><div class="info"><b>Address:</b> '+esc(o.address)+' – '+esc(o.pincode)+(o.paid?'<br><b>Paid:</b> '+esc(o.paid):'')+(o.dispatched?' · <b>Dispatched:</b> '+esc(o.dispatched):'')+'<br><b>Follow-ups done:</b> '+o.fuDone+'/'+o.fuTotal+(o.lastContact?' · <b>Last contact:</b> '+esc(o.lastContact):'')+(o.notes?'<br><b>Notes:</b> '+esc(o.notes).replace(/\n/g,'<br>'):'')+'</div>';
+  s+='<div class="inline"><select onchange="if(this.value)run(\'appSetStatus\',[\''+id+'\',this.value])"><option value="">Change status…</option>'+D.statuses.map(function(x){return '<option>'+x+'</option>';}).join('')+'</select><input placeholder="Add a note + Enter" onkeydown="if(event.key===\'Enter\'&&this.value.trim())run(\'appNote\',[\''+id+'\',this.value])"></div>';
+  s+='<div class="row"><button class="btn b-ghost" onclick="openAdd(\''+id+'\')">✏️ Edit details</button>'+(o.patientId?'':'<button class="btn b-ok" onclick="run(\'appToPatient\',[\''+id+'\'],\'Added to clinic patients\')">🏥 Add to clinic patients</button>')+(o.status==='Dispatched'?'<button class="btn b-ghost" onclick="run(\'appSetStatus\',[\''+id+'\',\'Delivered\'])">Mark delivered</button>':'')+'<button class="btn b-ghost" onclick="run(\'appStop\',[\''+id+'\','+(!o.stop)+'])">'+(o.stop?'Undo STOP':'Customer said STOP')+'</button></div></details>';
+  return s+'</div>';
+}
+function waBtn(o,fn,label){if(o.stop)return '';return '<button class="btn b-wa" onclick="wa(\''+o.phone+'\','+(fn?fn+'(byId(\''+o.id+'\'))':'\'\'')+',\''+o.id+'\')">'+WA_IC+' '+label+'</button>';}
+function payNow(id){var o=byId(id);wa(o.phone,msgPay(o),id);run('appSetStatus',[id,'Payment pending'],'UPI sent – waiting for payment');}
+function dispatchNow(id){
+  var c=document.getElementById('cr-'+id).value,t=document.getElementById('tr-'+id).value.trim();
+  if(!t&&!confirm('No tracking number. Dispatch anyway?'))return;
+  var o=byId(id);o.tracking=c+(t?' – '+t:'');o.courier=c;o.awb=t;
+  if(!o.stop)wa(o.phone,msgDispatch(o),id);
+  run('appDispatch',[id,c,t],'Dispatched');
+}
+load();
+</script>
+</body>
+</html>
